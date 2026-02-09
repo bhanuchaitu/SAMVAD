@@ -1,0 +1,152 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://samvad.dev/schemas/raga.json",
+  "title": "SAMVAD Raga Definition",
+  "description": "Schema for defining a raga in the SAMVAD detection system",
+  "type": "object",
+  "required": ["raga_id", "name", "tradition", "arohana", "avarohana", "vadi", "samvadi"],
+  "properties": {
+    "raga_id": {
+      "type": "string",
+      "description": "Unique identifier for the raga (lowercase, hyphenated)",
+      "pattern": "^[a-z0-9-]+$"
+    },
+    "name": {
+      "type": "string",
+      "description": "Display name of the raga"
+    },
+    "aliases": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Alternative names/spellings"
+    },
+    "tradition": {
+      "type": "string",
+      "enum": ["hindustani", "carnatic"],
+      "description": "Musical tradition"
+    },
+    "thaat": {
+      "type": "string",
+      "description": "Parent thaat (Hindustani) or melakarta (Carnatic)"
+    },
+    "melakarta_id": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 72,
+      "description": "Melakarta number (Carnatic ragas)"
+    },
+    "arohana": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": ["S", "r", "R", "g", "G", "m", "M", "P", "d", "D", "n", "N", "S'"]
+      },
+      "description": "Ascending scale (aroha)"
+    },
+    "avarohana": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": ["S'", "N", "n", "D", "d", "P", "M", "m", "G", "g", "R", "r", "S"]
+      },
+      "description": "Descending scale (avaroha)"
+    },
+    "varjya_swaras": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": ["r", "R", "g", "G", "m", "M", "P", "d", "D", "n", "N"]
+      },
+      "description": "Forbidden/omitted swaras"
+    },
+    "vadi": {
+      "type": "string",
+      "description": "Most important swara (king note)"
+    },
+    "samvadi": {
+      "type": "string",
+      "description": "Second most important swara (queen note)"
+    },
+    "pakad_phrases": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["phrase", "importance"],
+        "properties": {
+          "phrase": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "Sequence of swaras forming the characteristic phrase"
+          },
+          "importance": {
+            "type": "number",
+            "minimum": 0.0,
+            "maximum": 1.0,
+            "description": "Importance weight (0-1)"
+          },
+          "frequency": {
+            "type": "string",
+            "enum": ["very_common", "common", "occasional", "rare"],
+            "description": "How frequently this phrase appears"
+          }
+        }
+      },
+      "description": "Characteristic phrases (pakad/sanchara)"
+    },
+    "gamaka_patterns": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["swara", "type"],
+        "properties": {
+          "swara": {
+            "type": "string",
+            "description": "The swara this gamaka applies to"
+          },
+          "type": {
+            "type": "string",
+            "enum": ["kampita", "nokku", "jaru", "meend", "kan", "andolan"],
+            "description": "Type of gamaka/ornament"
+          },
+          "pitch_deviation_cents": {
+            "type": "number",
+            "description": "Pitch deviation in cents for this gamaka"
+          },
+          "speed": {
+            "type": "string",
+            "enum": ["slow", "medium", "fast"],
+            "description": "Speed of the ornament"
+          }
+        }
+      },
+      "description": "Characteristic gamaka patterns"
+    },
+    "metadata": {
+      "type": "object",
+      "properties": {
+        "time": {
+          "type": "string",
+          "description": "Traditional time of performance (e.g., 'evening', 'late night')"
+        },
+        "rasa": {
+          "type": "string",
+          "description": "Dominant mood/emotion"
+        },
+        "jati": {
+          "type": "string",
+          "enum": ["sampurna", "shadava", "audava"],
+          "description": "Number of notes: 7, 6, or 5"
+        },
+        "category": {
+          "type": "string",
+          "description": "Classification category"
+        },
+        "similar_ragas": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "IDs of ragas that are commonly confused with this one"
+        }
+      }
+    }
+  }
+}

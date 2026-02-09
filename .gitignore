@@ -1,0 +1,112 @@
+# ============================================================================
+# SAMVAD .gitignore — C++, Python, Build Artifacts, IDE Files
+# ============================================================================
+
+# --- Build directories ---
+build/
+out/
+cmake-build-*/
+Release/
+Debug/
+RelWithDebInfo/
+MinSizeRel/
+x64/
+x86/
+
+# --- Compiled binaries ---
+*.exe
+*.out
+*.app
+*.o
+*.obj
+*.so
+*.dylib
+*.dll
+*.a
+*.lib
+*.pdb
+*.ilk
+*.exp
+
+# --- IDE files ---
+# Visual Studio
+.vs/
+*.vcxproj
+*.vcxproj.filters
+*.vcxproj.user
+*.sln
+*.suo
+*.user
+*.sdf
+*.opensdf
+*.opendb
+*.ipch
+
+# CLion / JetBrains
+.idea/
+*.iml
+
+# Xcode
+*.xcodeproj/
+*.xcworkspace/
+xcuserdata/
+DerivedData/
+
+# VS Code
+.vscode/
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+*.egg
+.venv/
+venv/
+env/
+*.whl
+
+# --- JUCE ---
+JuceLibraryCode/
+Builds/
+
+# --- OS Files ---
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.swp
+*.swo
+*~
+
+# --- Test artifacts ---
+Testing/
+test_results/
+*.log
+
+# --- Package / Distribution ---
+*.dmg
+*.deb
+*.rpm
+*.AppImage
+*.msi
+*.nsis
+
+# --- Large files (audio/model) ---
+*.wav
+*.mp3
+*.flac
+*.ogg
+!tests/data/**/*.mid
+*.tflite
+*.pb
+*.h5
+
+# --- Misc ---
+*.bak
+*.tmp
+*.cache
+compile_commands.json

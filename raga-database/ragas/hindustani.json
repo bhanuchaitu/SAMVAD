@@ -1,0 +1,517 @@
+[
+  {
+    "raga_id": "yaman",
+    "name": "Yaman",
+    "aliases": ["Kalyan", "Iman"],
+    "tradition": "hindustani",
+    "thaat": "Kalyan",
+    "arohana": ["S", "R", "G", "M", "P", "D", "N", "S'"],
+    "avarohana": ["S'", "N", "D", "P", "M", "G", "R", "S"],
+    "varjya_swaras": [],
+    "vadi": "G",
+    "samvadi": "N",
+    "pakad_phrases": [
+      { "phrase": ["N", "R", "G", "R", "S"], "importance": 1.0, "frequency": "very_common" },
+      { "phrase": ["R", "G", "M", "P"], "importance": 0.8, "frequency": "very_common" },
+      { "phrase": ["P", "M", "G", "R", "S"], "importance": 0.7, "frequency": "common" },
+      { "phrase": ["N", "R", "G"], "importance": 0.9, "frequency": "very_common" },
+      { "phrase": ["D", "N", "R", "S'"], "importance": 0.6, "frequency": "common" }
+    ],
+    "gamaka_patterns": [
+      { "swara": "G", "type": "andolan", "pitch_deviation_cents": 20, "speed": "slow" },
+      { "swara": "N", "type": "kan", "pitch_deviation_cents": 10, "speed": "fast" }
+    ],
+    "metadata": {
+      "time": "evening (1st prahar of night)",
+      "rasa": "shringara (romantic), devotional",
+      "jati": "sampurna",
+      "category": "evening raga",
+      "similar_ragas": ["yaman-kalyan", "bhupali"]
+    }
+  },
+  {
+    "raga_id": "yaman-kalyan",
+    "name": "Yaman Kalyan",
+    "aliases": [],
+    "tradition": "hindustani",
+    "thaat": "Kalyan",
+    "arohana": ["S", "R", "G", "M", "P", "D", "N", "S'"],
+    "avarohana": ["S'", "N", "D", "P", "m", "G", "R", "S"],
+    "varjya_swaras": [],
+    "vadi": "G",
+    "samvadi": "N",
+    "pakad_phrases": [
+      { "phrase": ["S", "m", "G", "R", "S"], "importance": 1.0, "frequency": "very_common" },
+      { "phrase": ["N", "R", "G", "m", "P"], "importance": 0.8, "frequency": "common" }
+    ],
+    "gamaka_patterns": [],
+    "metadata": {
+      "time": "evening",
+      "rasa": "shringara",
+      "jati": "sampurna",
+      "similar_ragas": ["yaman"]
+    }
+  },
+  {
+    "raga_id": "bhairav",
+    "name": "Bhairav",
+    "aliases": ["Bhairava"],
+    "tradition": "hindustani",
+    "thaat": "Bhairav",
+    "arohana": ["S", "r", "G", "m", "P", "d", "N", "S'"],
+    "avarohana": ["S'", "N", "d", "P", "m", "G", "r", "S"],
+    "varjya_swaras": [],
+    "vadi": "d",
+    "samvadi": "R",
+    "pakad_phrases": [
+      { "phrase": ["G", "m", "r", "S"], "importance": 1.0, "frequency": "very_common" },
+      { "phrase": ["d", "N", "S'"], "importance": 0.8, "frequency": "very_common" },
+      { "phrase": ["r", "G", "r", "S"], "importance": 0.9, "frequency": "common" }
+    ],
+    "gamaka_patterns": [
+      { "swara": "r", "type": "andolan", "pitch_deviation_cents": 25, "speed": "slow" },
+      { "swara": "d", "type": "andolan", "pitch_deviation_cents": 25, "speed": "slow" }
+    ],
+    "metadata": {
+      "time": "early morning (1st prahar)",
+      "rasa": "shanta (peaceful), bhakti (devotional)",
+      "jati": "sampurna",
+      "category": "morning raga",
+      "similar_ragas": ["marwa", "puriya"]
+    }
+  },
+  {
+    "raga_id": "bhairavi",
+    "name": "Bhairavi",
+    "aliases": ["Sindhu Bhairavi"],
+    "tradition": "hindustani",
+    "thaat": "Bhairavi",
+    "arohana": ["S", "r", "g", "m", "P", "d", "n", "S'"],
+    "avarohana": ["S'", "n", "d", "P", "m", "g", "r", "S"],
+    "varjya_swaras": [],
+    "vadi": "m",
+    "samvadi": "S",
+    "pakad_phrases": [
+      { "phrase": ["m", "P", "d", "P"], "importance": 1.0, "frequency": "very_common" },
+      { "phrase": ["S", "r", "g", "r", "S"], "importance": 0.9, "frequency": "very_common" },
+      { "phrase": ["d", "n", "S'", "n", "d", "P"], "importance": 0.8, "frequency": "common" }
+    ],
+    "gamaka_patterns": [
+      { "swara": "r", "type": "kampita", "pitch_deviation_cents": 15, "speed": "medium" },
+      { "swara": "g", "type": "meend", "pitch_deviation_cents": 30, "speed": "slow" }
+    ],
+    "metadata": {
+      "time": "morning (concluding raga)",
+      "rasa": "karuna (compassion), bhakti",
+      "jati": "sampurna",
+      "category": "morning raga",
+      "similar_ragas": ["bilaskhani-todi"]
+    }
+  },
+  {
+    "raga_id": "kafi",
+    "name": "Kafi",
+    "aliases": [],
+    "tradition": "hindustani",
+    "thaat": "Kafi",
+    "arohana": ["S", "R", "g", "m", "P", "D", "n", "S'"],
+    "avarohana": ["S'", "n", "D", "P", "m", "g", "R", "S"],
+    "varjya_swaras": [],
+    "vadi": "P",
+    "samvadi": "R",
+    "pakad_phrases": [
+      { "phrase": ["m", "P", "D", "P"], "importance": 0.9, "frequency": "very_common" },
+      { "phrase": ["g", "m", "R", "S"], "importance": 0.8, "frequency": "common" }
+    ],
+    "gamaka_patterns": [
+      { "swara": "g", "type": "meend", "pitch_deviation_cents": 20, "speed": "medium" }
+    ],
+    "metadata": {
+      "time": "late night",
+      "rasa": "shringara, romantic",
+      "jati": "sampurna",
+      "similar_ragas": ["desh", "tilak-kamod"]
+    }
+  },
+  {
+    "raga_id": "todi",
+    "name": "Todi",
+    "aliases": ["Miyan ki Todi"],
+    "tradition": "hindustani",
+    "thaat": "Todi",
+    "arohana": ["S", "r", "g", "M", "P", "d", "N", "S'"],
+    "avarohana": ["S'", "N", "d", "P", "M", "g", "r", "S"],
+    "varjya_swaras": [],
+    "vadi": "d",
+    "samvadi": "g",
+    "pakad_phrases": [
+      { "phrase": ["d", "N", "S'", "r", "g"], "importance": 1.0, "frequency": "very_common" },
+      { "phrase": ["r", "g", "r", "S"], "importance": 0.9, "frequency": "very_common" },
+      { "phrase": ["M", "g", "r", "S"], "importance": 0.8, "frequency": "common" }
+    ],
+    "gamaka_patterns": [
+      { "swara": "r", "type": "andolan", "pitch_deviation_cents": 30, "speed": "slow" },
+      { "swara": "d", "type": "andolan", "pitch_deviation_cents": 30, "speed": "slow" },
+      { "swara": "g", "type": "meend", "pitch_deviation_cents": 25, "speed": "medium" }
+    ],
+    "metadata": {
+      "time": "morning (2nd prahar)",
+      "rasa": "karuna, veera",
+      "jati": "sampurna",
+      "category": "morning raga",
+      "similar_ragas": ["multani", "gujari-todi"]
+    }
+  },
+  {
+    "raga_id": "marwa",
+    "name": "Marwa",
+    "aliases": ["Marva"],
+    "tradition": "hindustani",
+    "thaat": "Marwa",
+    "arohana": ["S", "r", "G", "M", "D", "N", "S'"],
+    "avarohana": ["S'", "N", "D", "M", "G", "r", "S"],
+    "varjya_swaras": ["P"],
+    "vadi": "D",
+    "samvadi": "r",
+    "pakad_phrases": [
+      { "phrase": ["D", "N", "D", "M", "G"], "importance": 1.0, "frequency": "very_common" },
+      { "phrase": ["r", "G", "r", "N", "D"], "importance": 0.9, "frequency": "common" },
+      { "phrase": ["r", "N", "D", "S'"], "importance": 0.8, "frequency": "common" }
+    ],
+    "gamaka_patterns": [
+      { "swara": "r", "type": "andolan", "pitch_deviation_cents": 25, "speed": "slow" }
+    ],
+    "metadata": {
+      "time": "evening twilight (sandhiprakash)",
+      "rasa": "shanta, gambhir (serious/grave)",
+      "jati": "shadava",
+      "category": "sandhiprakash raga",
+      "similar_ragas": ["puriya", "bhairav"]
+    }
+  },
+  {
+    "raga_id": "darbari-kanada",
+    "name": "Darbari Kanada",
+    "aliases": ["Darbari"],
+    "tradition": "hindustani",
+    "thaat": "Asavari",
+    "arohana": ["S", "R", "g", "m", "P", "d", "n", "S'"],
+    "avarohana": ["S'", "n", "d", "P", "m", "g", "m", "R", "S"],
+    "varjya_swaras": [],
+    "vadi": "R",
+    "samvadi": "P",
+    "pakad_phrases": [
+      { "phrase": ["g", "m", "R", "S"], "importance": 1.0, "frequency": "very_common" },
+      { "phrase": ["m", "P", "d", "n", "P"], "importance": 0.9, "frequency": "very_common" },
+      { "phrase": ["d", "n", "P", "m", "g"], "importance": 0.8, "frequency": "common" }
+    ],
+    "gamaka_patterns": [
+      { "swara": "g", "type": "andolan", "pitch_deviation_cents": 40, "speed": "slow" },
+      { "swara": "d", "type": "andolan", "pitch_deviation_cents": 40, "speed": "slow" },
+      { "swara": "n", "type": "andolan", "pitch_deviation_cents": 30, "speed": "slow" }
+    ],
+    "metadata": {
+      "time": "late night (3rd prahar)",
+      "rasa": "gambhir, veera (heroic)",
+      "jati": "sampurna",
+      "category": "late night raga",
+      "similar_ragas": ["adana", "jaunpuri"]
+    }
+  },
+  {
+    "raga_id": "malkauns",
+    "name": "Malkauns",
+    "aliases": ["Malkosh"],
+    "tradition": "hindustani",
+    "thaat": "Bhairavi",
+    "arohana": ["S", "g", "m", "d", "n", "S'"],
+    "avarohana": ["S'", "n", "d", "m", "g", "S"],
+    "varjya_swaras": ["R", "P"],
+    "vadi": "m",
+    "samvadi": "S",
+    "pakad_phrases": [
+      { "phrase": ["m", "d", "n", "d", "m"], "importance": 1.0, "frequency": "very_common" },
+      { "phrase": ["g", "m", "g", "S"], "importance": 0.9, "frequency": "very_common" },
+      { "phrase": ["n", "S'", "n", "d", "m"], "importance": 0.8, "frequency": "common" }
+    ],
+    "gamaka_patterns": [
+      { "swara": "g", "type": "meend", "pitch_deviation_cents": 25, "speed": "slow" }
+    ],
+    "metadata": {
+      "time": "late night (4th prahar)",
+      "rasa": "shanta, gambhir",
+      "jati": "audava",
+      "category": "late night raga",
+      "similar_ragas": ["chandrakauns", "bageshri"]
+    }
+  },
+  {
+    "raga_id": "bageshri",
+    "name": "Bageshri",
+    "aliases": ["Bageshree"],
+    "tradition": "hindustani",
+    "thaat": "Kafi",
+    "arohana": ["S", "g", "m", "D", "n", "S'"],
+    "avarohana": ["S'", "n", "D", "m", "P", "D", "g", "m", "g", "R", "S"],
+    "varjya_swaras": ["P"],
+    "vadi": "m",
+    "samvadi": "S",
+    "pakad_phrases": [
+      { "phrase": ["m", "D", "n", "D", "m"], "importance": 1.0, "frequency": "very_common" },
+      { "phrase": ["g", "m", "g", "R", "S"], "importance": 0.9, "frequency": "very_common" }
+    ],
+    "gamaka_patterns": [
+      { "swara": "g", "type": "meend", "pitch_deviation_cents": 20, "speed": "medium" },
+      { "swara": "n", "type": "kan", "pitch_deviation_cents": 10, "speed": "fast" }
+    ],
+    "metadata": {
+      "time": "late night (2nd prahar)",
+      "rasa": "shringara, karuna",
+      "jati": "shadava-sampurna",
+      "category": "late night raga",
+      "similar_ragas": ["malkauns", "rageshri"]
+    }
+  },
+  {
+    "raga_id": "des",
+    "name": "Des",
+    "aliases": ["Desh"],
+    "tradition": "hindustani",
+    "thaat": "Khamaj",
+    "arohana": ["S", "R", "m", "P", "N", "S'"],
+    "avarohana": ["S'", "n", "D", "P", "m", "G", "R", "S"],
+    "varjya_swaras": [],
+    "vadi": "R",
+    "samvadi": "P",
+    "pakad_phrases": [
+      { "phrase": ["R", "m", "P", "N", "S'"], "importance": 1.0, "frequency": "very_common" },
+      { "phrase": ["D", "P", "m", "G", "R", "S"], "importance": 0.8, "frequency": "common" }
+    ],
+    "gamaka_patterns": [],
+    "metadata": {
+      "time": "late night",
+      "rasa": "shringara, patriotic",
+      "jati": "shadava-sampurna",
+      "similar_ragas": ["khamaj", "tilak-kamod"]
+    }
+  },
+  {
+    "raga_id": "bihag",
+    "name": "Bihag",
+    "aliases": [],
+    "tradition": "hindustani",
+    "thaat": "Bilawal",
+    "arohana": ["S", "G", "m", "P", "N", "S'"],
+    "avarohana": ["S'", "N", "D", "P", "m", "G", "m", "R", "S"],
+    "varjya_swaras": [],
+    "vadi": "G",
+    "samvadi": "N",
+    "pakad_phrases": [
+      { "phrase": ["G", "m", "P", "N", "S'"], "importance": 1.0, "frequency": "very_common" },
+      { "phrase": ["N", "S'", "G", "m"], "importance": 0.9, "frequency": "common" },
+      { "phrase": ["G", "m", "G", "R", "S"], "importance": 0.8, "frequency": "common" }
+    ],
+    "gamaka_patterns": [],
+    "metadata": {
+      "time": "late night (2nd prahar)",
+      "rasa": "shringara",
+      "jati": "shadava-sampurna",
+      "similar_ragas": ["kedar", "hameer"]
+    }
+  },
+  {
+    "raga_id": "durga",
+    "name": "Durga",
+    "aliases": [],
+    "tradition": "hindustani",
+    "thaat": "Bilawal",
+    "arohana": ["S", "R", "m", "P", "D", "S'"],
+    "avarohana": ["S'", "D", "P", "m", "R", "S"],
+    "varjya_swaras": ["G", "N"],
+    "vadi": "R",
+    "samvadi": "P",
+    "pakad_phrases": [
+      { "phrase": ["R", "m", "P", "D"], "importance": 1.0, "frequency": "very_common" },
+      { "phrase": ["D", "P", "m", "R", "S"], "importance": 0.9, "frequency": "very_common" }
+    ],
+    "gamaka_patterns": [],
+    "metadata": {
+      "time": "late night",
+      "rasa": "veera, devotional",
+      "jati": "audava",
+      "similar_ragas": ["bhupali", "deshkar"]
+    }
+  },
+  {
+    "raga_id": "hamsadhwani",
+    "name": "Hamsadhwani",
+    "aliases": [],
+    "tradition": "hindustani",
+    "thaat": "Bilawal",
+    "arohana": ["S", "R", "G", "P", "N", "S'"],
+    "avarohana": ["S'", "N", "P", "G", "R", "S"],
+    "varjya_swaras": ["m", "D"],
+    "vadi": "G",
+    "samvadi": "N",
+    "pakad_phrases": [
+      { "phrase": ["G", "P", "N", "S'"], "importance": 1.0, "frequency": "very_common" },
+      { "phrase": ["N", "P", "G", "R", "S"], "importance": 0.9, "frequency": "very_common" }
+    ],
+    "gamaka_patterns": [],
+    "metadata": {
+      "time": "any time",
+      "rasa": "celebration, joy",
+      "jati": "audava",
+      "similar_ragas": ["saraswati"]
+    }
+  },
+  {
+    "raga_id": "puriya",
+    "name": "Puriya",
+    "aliases": ["Pooriya"],
+    "tradition": "hindustani",
+    "thaat": "Marwa",
+    "arohana": ["S", "r", "G", "M", "D", "N", "S'"],
+    "avarohana": ["S'", "N", "D", "M", "G", "r", "S"],
+    "varjya_swaras": ["P"],
+    "vadi": "G",
+    "samvadi": "N",
+    "pakad_phrases": [
+      { "phrase": ["N", "r", "G"], "importance": 1.0, "frequency": "very_common" },
+      { "phrase": ["G", "M", "D", "N", "D"], "importance": 0.9, "frequency": "common" },
+      { "phrase": ["r", "G", "r", "S", "N"], "importance": 0.8, "frequency": "common" }
+    ],
+    "gamaka_patterns": [
+      { "swara": "r", "type": "andolan", "pitch_deviation_cents": 25, "speed": "slow" },
+      { "swara": "N", "type": "meend", "pitch_deviation_cents": 20, "speed": "medium" }
+    ],
+    "metadata": {
+      "time": "evening twilight",
+      "rasa": "shringara, gambhir",
+      "jati": "shadava",
+      "category": "sandhiprakash raga",
+      "similar_ragas": ["marwa", "puriya-dhanashri"]
+    }
+  },
+  {
+    "raga_id": "puriya-dhanashri",
+    "name": "Puriya Dhanashri",
+    "aliases": ["Pooriya Dhanashree"],
+    "tradition": "hindustani",
+    "thaat": "Purvi",
+    "arohana": ["S", "r", "G", "M", "P", "D", "N", "S'"],
+    "avarohana": ["S'", "N", "D", "P", "M", "G", "M", "r", "G", "r", "S"],
+    "varjya_swaras": [],
+    "vadi": "P",
+    "samvadi": "r",
+    "pakad_phrases": [
+      { "phrase": ["G", "M", "r", "G", "r", "S"], "importance": 1.0, "frequency": "very_common" },
+      { "phrase": ["M", "P", "D", "N", "D", "P"], "importance": 0.8, "frequency": "common" }
+    ],
+    "gamaka_patterns": [
+      { "swara": "r", "type": "andolan", "pitch_deviation_cents": 20, "speed": "slow" }
+    ],
+    "metadata": {
+      "time": "evening",
+      "rasa": "shringara",
+      "jati": "sampurna",
+      "similar_ragas": ["puriya", "marwa"]
+    }
+  },
+  {
+    "raga_id": "asavari",
+    "name": "Asavari",
+    "aliases": ["Asaveri"],
+    "tradition": "hindustani",
+    "thaat": "Asavari",
+    "arohana": ["S", "R", "m", "P", "d", "S'"],
+    "avarohana": ["S'", "n", "d", "P", "m", "g", "R", "S"],
+    "varjya_swaras": [],
+    "vadi": "d",
+    "samvadi": "g",
+    "pakad_phrases": [
+      { "phrase": ["d", "P", "m", "g", "R", "S"], "importance": 1.0, "frequency": "very_common" },
+      { "phrase": ["m", "P", "d", "S'"], "importance": 0.8, "frequency": "common" }
+    ],
+    "gamaka_patterns": [],
+    "metadata": {
+      "time": "morning (2nd prahar)",
+      "rasa": "karuna",
+      "jati": "audava-sampurna",
+      "similar_ragas": ["jaunpuri", "darbari-kanada"]
+    }
+  },
+  {
+    "raga_id": "khamaj",
+    "name": "Khamaj",
+    "aliases": [],
+    "tradition": "hindustani",
+    "thaat": "Khamaj",
+    "arohana": ["S", "R", "G", "m", "P", "D", "n", "S'"],
+    "avarohana": ["S'", "N", "D", "P", "m", "G", "R", "S"],
+    "varjya_swaras": [],
+    "vadi": "G",
+    "samvadi": "N",
+    "pakad_phrases": [
+      { "phrase": ["G", "m", "P", "D", "n", "D", "P"], "importance": 1.0, "frequency": "very_common" },
+      { "phrase": ["S'", "N", "D", "P"], "importance": 0.8, "frequency": "common" }
+    ],
+    "gamaka_patterns": [],
+    "metadata": {
+      "time": "late night",
+      "rasa": "shringara",
+      "jati": "sampurna",
+      "similar_ragas": ["des", "tilak-kamod"]
+    }
+  },
+  {
+    "raga_id": "bilawal",
+    "name": "Bilawal",
+    "aliases": ["Bilaval"],
+    "tradition": "hindustani",
+    "thaat": "Bilawal",
+    "arohana": ["S", "R", "G", "m", "P", "D", "N", "S'"],
+    "avarohana": ["S'", "N", "D", "P", "m", "G", "R", "S"],
+    "varjya_swaras": [],
+    "vadi": "D",
+    "samvadi": "G",
+    "pakad_phrases": [
+      { "phrase": ["G", "R", "S", "D", "P", "S"], "importance": 1.0, "frequency": "very_common" },
+      { "phrase": ["P", "D", "N", "S'"], "importance": 0.8, "frequency": "common" }
+    ],
+    "gamaka_patterns": [],
+    "metadata": {
+      "time": "morning",
+      "rasa": "shanta",
+      "jati": "sampurna",
+      "similar_ragas": ["alhaiya-bilawal"]
+    }
+  },
+  {
+    "raga_id": "poorvi",
+    "name": "Poorvi",
+    "aliases": ["Purvi"],
+    "tradition": "hindustani",
+    "thaat": "Purvi",
+    "arohana": ["S", "r", "G", "M", "P", "d", "N", "S'"],
+    "avarohana": ["S'", "N", "d", "P", "M", "G", "r", "S"],
+    "varjya_swaras": [],
+    "vadi": "G",
+    "samvadi": "N",
+    "pakad_phrases": [
+      { "phrase": ["G", "M", "d", "P"], "importance": 1.0, "frequency": "very_common" },
+      { "phrase": ["N", "d", "P", "M", "G", "r", "S"], "importance": 0.8, "frequency": "common" }
+    ],
+    "gamaka_patterns": [
+      { "swara": "r", "type": "andolan", "pitch_deviation_cents": 20, "speed": "slow" },
+      { "swara": "d", "type": "andolan", "pitch_deviation_cents": 20, "speed": "slow" }
+    ],
+    "metadata": {
+      "time": "evening twilight",
+      "rasa": "shanta, gambhir",
+      "jati": "sampurna",
+      "category": "sandhiprakash raga",
+      "similar_ragas": ["puriya-dhanashri", "marwa"]
+    }
+  }
+]

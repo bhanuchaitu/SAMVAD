@@ -1,0 +1,9 @@
+[submodule "raga-database"]
+	path = raga-database
+	url = https://github.com/samvad-project/raga-database.git
+	branch = main
+
+[submodule "test-suite"]
+	path = test-suite
+	url = https://github.com/samvad-project/test-suite.git
+	branch = main
