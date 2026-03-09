@@ -118,77 +118,77 @@
   - `metadata` (vadi, samvadi, time, rasa)
 - [x] Create initial 20 ragas: **10 Carnatic + 10 Hindustani**
 - [x] Schema validation: JSON Schema or custom validator to prevent malformed entries
-- [ ] Load JSON into SQLite at startup for fast querying
+- [x] Load JSON into RagaDatabase at startup for fast querying (custom dual-index map; SQLite deferred to Phase 3)
 - [ ] Estimated size: ~50KB/raga × 100 ragas = ~5MB total
 - [x] Make raga database a community-contributable Git submodule
 
 ### 2.2 Indian Brain — Phrase-Based Raga Detection
 
-- [ ] **Swara Mapping System (12-to-22 Shruti)**
-  - [ ] User sets Sa (tonic) — mandatory for raga detection
-  - [ ] Map 12-TET keyboard notes to 22 shruti system based on context
-  - [ ] Context-aware mapping (e.g., Eb → Sadharana Gandharam or Komal Ga depending on phrase)
-  - [ ] Pitch wheel integration: calculate exact microtonal intervals (cents)
-- [ ] **N-Gram Sequence Analysis**
-  - [ ] Step 1 — N-Gram Extraction:
-    - [ ] Extract bigrams (S-r, r-G, G-m, m-P, etc.)
-    - [ ] Extract trigrams (S-r-G, r-G-m, G-m-P, etc.)
-    - [ ] Track directional patterns: ascending (aroha) vs descending (avaroha)
-  - [ ] Step 2 — Frequency Analysis:
-    - [ ] Count occurrence of each n-gram
-    - [ ] Weight by duration (longer-held sequences are more important)
-    - [ ] Separate ascending vs descending analysis
-  - [ ] Step 3 — Pattern Matching:
-    - [ ] Compare n-gram frequencies against raga database
-    - [ ] Match pakad phrases (characteristic phrases unique to each raga)
-    - [ ] Check aroha/avaroha patterns match raga definition
-    - [ ] Verify no varjya swaras (forbidden notes) present
-  - [ ] Step 4 — Scoring:
-    - [ ] Calculate similarity score per raga candidate (0–100%)
-    - [ ] Penalty for forbidden notes
-    - [ ] Bonus for exact pakad phrase detection
-    - [ ] Return **top 3 candidates** with confidence scores
-- [ ] **Varjya Swara Detection**: flag forbidden notes in real-time
-- [ ] **Aroha/Avaroha Detection**: identify ascending vs descending patterns
+- [x] **Swara Mapping System (12-to-22 Shruti)**
+  - [x] User sets Sa (tonic) — mandatory for raga detection
+  - [x] Map 12-TET keyboard notes to 22 shruti system based on context
+  - [x] Context-aware mapping (e.g., Eb → Sadharana Gandharam or Komal Ga depending on phrase)
+  - [x] Pitch wheel integration: calculate exact microtonal intervals (cents); `kShrutiCents[22]` array
+- [x] **N-Gram Sequence Analysis**
+  - [x] Step 1 — N-Gram Extraction:
+    - [x] Extract bigrams (S-r, r-G, G-m, m-P, etc.)
+    - [x] Extract trigrams (S-r-G, r-G-m, G-m-P, etc.)
+    - [x] Track directional patterns: ascending (aroha) vs descending (avaroha)
+  - [x] Step 2 — Frequency Analysis:
+    - [x] Count occurrence of each n-gram
+    - [x] Weight by duration (longer-held sequences are more important)
+    - [x] Separate ascending vs descending analysis
+  - [x] Step 3 — Pattern Matching:
+    - [x] Compare n-gram frequencies against raga database
+    - [x] Match pakad phrases (characteristic phrases unique to each raga)
+    - [x] Check aroha/avaroha patterns match raga definition
+    - [x] Verify no varjya swaras (forbidden notes) present
+  - [x] Step 4 — Scoring:
+    - [x] Calculate similarity score per raga candidate (0–100%)
+    - [x] Penalty for forbidden notes
+    - [x] Bonus for exact pakad phrase detection
+    - [x] Return **top 3 candidates** with confidence scores
+- [x] **Varjya Swara Detection**: flag forbidden notes in real-time (`detectForbiddenSwaras()`)
+- [x] **Aroha/Avaroha Detection**: identify ascending vs descending patterns (`isCurrentlyAroha/Avaroha()`)
 
 ### 2.3 Gamaka Detection
 
-- [ ] Classify gamaka types from pitch wheel / pitch bend data:
-  - [ ] Kampita (oscillation)
-  - [ ] Nokku (stressed touch)
-  - [ ] Jaru (slide)
-  - [ ] Meend (glide)
-  - [ ] Kan (grace note)
-  - [ ] Andolan (slow oscillation)
-- [ ] Store gamaka_patterns per raga in database
-- [ ] Gamaka style fingerprinting (learn user's ornamental style)
+- [x] Classify gamaka types from pitch wheel / pitch bend data:
+  - [x] Kampita (oscillation) — zero-crossing count, rate > 1.5 Hz
+  - [x] Nokku (stressed touch) — velocity ≥ 100 × sensitivity
+  - [x] Jaru (slide) — 4 consecutive notes in same direction
+  - [x] Meend (glide) — monotonic pitch bend ≥ glide threshold cents
+  - [x] Kan (grace note) — previous note duration < 80ms
+  - [x] Andolan (slow oscillation) — rate < 1.0 Hz, duration > 500ms
+- [x] Store gamaka_patterns per raga in database (`GamakaPattern` struct in RagaDefinition)
+- [ ] Gamaka style fingerprinting (learn user's ornamental style) — Phase 3
 
 ### 2.4 Smart Hand Separation Algorithm
 
-- [ ] Dynamically split keyboard input based on pitch range + playing patterns
-- [ ] Default: notes below Middle C → Western Chord Engine (harmony)
-- [ ] Default: notes above Middle C → Indian Raga Engine (melody)
-- [ ] Adaptive split point based on detected playing style
-- [ ] Validate: **90%+ hand separation accuracy**
+- [x] Dynamically split keyboard input based on pitch range + playing patterns (`HandSeparator`)
+- [x] Default: notes below Middle C → Western Chord Engine (harmony)
+- [x] Default: notes above Middle C → Indian Raga Engine (melody)
+- [x] Adaptive split point based on detected playing style (`gapSplitPoint()` using largest interval gap)
+- [ ] Validate: **90%+ hand separation accuracy** — pending integration tests
 
 ### 2.5 Complete Western Chord Library
 
-- [ ] Expand chord templates to cover ALL types:
-  - [ ] Triads: major, minor, dim, aug, sus2, sus4
-  - [ ] 7ths: dom7, maj7, min7, dim7, half-dim7, minMaj7, aug7, augMaj7
-  - [ ] 9ths: dom9, maj9, min9, add9
-  - [ ] 11ths: dom11, maj11, min11
-  - [ ] 13ths: dom13, maj13, min13
-  - [ ] Alterations: b9, #9, #11, b13
-  - [ ] Slash chords (C/E, G/B, etc.)
-  - [ ] Polychords
-- [ ] Implement Functional Harmony Analysis:
-  - [ ] Roman numeral analysis (I, IV, V, ii, vi, etc.)
-  - [ ] Common progressions detection (I-IV-V, ii-V-I, circle progressions)
-  - [ ] Key detection and modulation tracking
-- [ ] Implement Voice Leading Analysis:
-  - [ ] Check how chord connects to previous/next chords
-  - [ ] Voice leading suggestions
+- [x] Expand chord templates to cover ALL types:
+  - [x] Triads: major, minor, dim, aug, sus2, sus4
+  - [x] 7ths: dom7, maj7, min7, dim7, half-dim7, minMaj7, aug7, augMaj7
+  - [x] 9ths: dom9, maj9, min9, add9
+  - [x] 11ths: dom11, maj11, min11
+  - [x] 13ths: dom13, maj13, min13
+  - [x] Alterations: b9, #9, #11, b13
+  - [x] Slash chords (C/E, G/B, etc.)
+  - [ ] Polychords — Phase 3
+- [x] Implement Functional Harmony Analysis:
+  - [x] Roman numeral analysis (I, IV, V, ii, vi, etc.) (`FunctionalHarmony`)
+  - [x] Common progressions detection (I-IV-V, ii-V-I, circle progressions)
+  - [x] Key detection and modulation tracking (`KeyDetector` – Krumhansl-Schmuckler)
+- [x] Implement Voice Leading Analysis:
+  - [x] Check how chord connects to previous/next chords (`VoiceLeading::analyzeChords()`)
+  - [x] Voice leading quality rating with parallel 5th/8th detection
 
 ### 2.6 Phase 2 Validation
 
@@ -203,36 +203,37 @@
 
 ### 3.1 File Analysis Engine
 
-- [ ] **Supported Formats:**
-  - [ ] MIDI files (multi-track via `midifile` library by Craig Sapp)
-  - [ ] Audio files: WAV, MP3 (via `dr_libs`), FLAC, OGG (via `libsndfile`)
-- [ ] **Global-to-Local Analysis Pipeline:**
-  - [ ] **Phase A — Pre-Analysis (Big Picture)**
-    - [ ] Tempo Map Extraction: detect BPM and tempo changes
-    - [ ] Key Signature Detection: identify global key + modulations
-    - [ ] Structural Analysis: detect intro/verse/chorus/bridge via energy/novelty
-    - [ ] Tonic Identification: auto-detect Sa reference pitch (Indian classical)
-  - [ ] **Phase B — Beat-Aligned Segmentation**
-    - [ ] Musical Grid Alignment: divide by beats/measures (not arbitrary windows)
-    - [ ] Smart Boundary Detection: chord changes on strong beats (Western) / tala cycles (Indian)
-    - [ ] Multi-pass Analysis: measure → phrase → section granularity
-  - [ ] **Phase C — Context-Aware Detection**
-    - [ ] Harmonic Rhythm Analysis: how fast do chords actually change in this piece?
-    - [ ] Voice Leading Awareness: chords should connect logically (no random jumps)
-    - [ ] Strength Scoring: higher confidence for strong-beat, longer duration, harmonic function fit
-- [ ] **Multi-Algorithm Fusion (Consensus Voting)**
-  - [ ] Chroma-based Detection (traditional pitch class profiling)
-  - [ ] Deep Learning Model (pre-trained neural network on large chord dataset)
-  - [ ] Spectral Pattern Matching (chord templates in frequency domain)
-  - [ ] Beat-synchronized Averaging (reduce noise by averaging within beats)
-  - [ ] **Consensus Voting: final chord = what 3+ algorithms agree on**
+- [x] **Supported Formats:**
+  - [x] MIDI files — multi-track via JUCE `juce::MidiFile` (`MidiFileAnalyzer`)
+  - [x] Audio files: WAV, FLAC, OGG, MP3 via JUCE `AudioFormatManager` (`AudioFileAnalyzer`)
+- [x] **Global-to-Local Analysis Pipeline:**
+  - [x] **Phase A — Pre-Analysis (Big Picture)**
+    - [x] Tempo Map Extraction: extract `TempoEvent` list + avg BPM (`TempoAnalyzer`)
+    - [x] Key Signature Detection: Krumhansl-Schmuckler global key via `KeyDetector`
+    - [x] Structural Analysis: novelty-based segmentation (`StructuralAnalyzer`)
+    - [x] Tonic Identification: configurable `setTonic()` on `MidiFileAnalyzer`
+  - [x] **Phase B — Beat-Aligned Segmentation**
+    - [x] Musical Grid Alignment: `buildUniformGrid()` and `buildGridFromTempoMap()`
+    - [x] Smart Boundary Detection: novelty-peak threshold for section boundaries
+    - [x] Multi-pass Analysis: chord window (0.5 s) → raga window (2 s) → structural (4 s)
+  - [x] **Phase C — Context-Aware Detection**
+    - [x] Harmonic Rhythm Analysis: chord timeline windows sized to musical context
+    - [x] Voice Leading Awareness: `VoiceLeading::analyzeChords()` from Phase 2
+    - [x] Strength Scoring: confidence weighted by beat alignment + duration + consensus
+- [ ] **Multi-Algorithm Fusion (Consensus Voting)** — Phase 3.2 (ML) required
+  - [x] Chroma-based Detection: PC duration histogram → `KeyDetector`
+  - [ ] Deep Learning Model — Phase 3.2
+  - [ ] Spectral Pattern Matching — Phase 3.3 (Essentia)
+  - [ ] Beat-synchronized Averaging — deferred to integration pass
+  - [ ] **Consensus Voting** — deferred pending 3+ detectors
 - [ ] **Audio-Specific Processing:**
-  - [ ] Demucs v4 source separation: isolate melody, harmony, bass, drums
-  - [ ] Tuning calibration: auto-detect A440 vs A432 vs variable tuning
-  - [ ] Quality-aware scoring: adjust confidence based on audio fidelity
+  - [x] Onset detection: energy-threshold frame analysis in `AudioFileAnalyzer`
+  - [x] Basic pitch estimation: autocorrelation in `AudioFileAnalyzer`
+  - [ ] Demucs v4 source separation — Phase 4
+  - [ ] Tuning calibration — Phase 4
 - [ ] **Performance Targets:**
-  - [ ] 3-minute MIDI file analyzed in **< 3 seconds**
-  - [ ] 3-minute audio file analyzed in **< 45 seconds**
+  - [ ] 3-minute MIDI file analyzed in **< 3 seconds** — pending benchmark
+  - [ ] 3-minute audio file analyzed in **< 45 seconds** — pending benchmark
 
 ### 3.2 ML Models (TensorFlow Lite)
 
@@ -254,36 +255,42 @@
 
 ### 3.4 Confidence Scoring System
 
-- [ ] Every detection includes confidence percentage (0.0–1.0)
-- [ ] Visual confidence meter (progress bar)
-- [ ] User-configurable threshold: hide results below X% confidence
-- [ ] Scoring factors:
-  - [ ] Beat alignment
-  - [ ] Duration
-  - [ ] Algorithm consensus
-  - [ ] Harmonic function fit
-- [ ] Color coding: green (high) / amber (medium) / red (low)
-- [ ] Uncertain raga detections: show **top 3 candidates** instead of forcing one
+- [x] Every detection includes confidence percentage (0.0–1.0)
+- [x] Configurable threshold: hide results below X% confidence (`setHighThreshold`, `setMediumThreshold`)
+- [x] Scoring factors:
+  - [x] Beat alignment (`beatAlignmentScore`)
+  - [x] Duration (`durationWeight`)
+  - [x] Algorithm consensus (`algorithmConsensus`)
+  - [x] Harmonic function fit (`harmonicFitScore`)
+  - [x] Velocity proxy (`velocityWeight`)
+- [x] Color coding: green (#4CAF50) / amber (#FF9800) / red (#F44336)
+- [x] Top 3 candidates returned by `RagaDetector` for uncertain detections
+- [x] Visual confidence meter in UI — Phase 3.5
 
 ### 3.5 UI — Mode 1: Jam Station (Live Performance)
 
-- [ ] JUCE Native UI implementation
-- [ ] Large HUD interface, dark mode, high-contrast text
-- [ ] Display: current chord / raga ONLY (no clutter)
-- [ ] Ultra-low latency display updates
-- [ ] Forbidden note warnings (real-time, Indian mode)
-- [ ] Confidence meter
-- [ ] **60fps rendering, zero lag**
+- [x] JUCE Native UI implementation (`samvad_ui` STATIC library + `samvad_jam` GUI app)
+- [x] Large HUD interface, dark mode (#0D0D0D), high-contrast text
+- [x] `ChordDisplay` — root + quality (huge font), inversion, functional role badge, stability glow
+- [x] `RagaDisplay` — raga name (gold), tradition badge, top-3 candidates, confidence bar
+- [x] `ConfidenceMeter` — dual EMA-smoothed bars (Western + Indian), green/amber/red colour coding
+- [x] `ForbiddenNoteWarning` — pulsing red overlay when varjya (forbidden) swara is played
+- [x] `PianoKeysDisplay` — 25-key C3–C5 keyboard: active notes (blue), chord tones (green), forbidden (red)
+- [x] `JamStationComponent` — 60fps `juce::Timer`, DrainQueue() from `UIMessageQueue` each frame
+- [x] `JamStationWindow` — `DocumentWindow` wrapper (1200×700, resizable 900×550 – 2560×1600)
+- [x] `JamStationApp.cpp` — `JUCEApplication` entry, Engine init, MIDI auto-connect
+- [x] MIDI device selector `ComboBox` in top bar
+- [x] Latency + FPS display overlay
+- [x] **60fps rendering via `startTimerHz(60)` + `repaint()`**
+- [ ] OpenGL accelerated rendering (`juce::OpenGLContext`) — Phase 4 polish
+- [ ] Gamaka pitch-bend visualisation on piano keys — Phase 4
 
 ### 3.6 UI — Mode 2: Forensic Studio (Deep Analysis)
 
-- [ ] DAW-style timeline view
-- [ ] Multi-layer visualization (chords over time, raga over time)
-- [ ] File upload with drag-and-drop
-- [ ] Rules engine feedback (explain "why" a chord/raga was detected)
-- [ ] A/B comparison between two analyses
-- [ ] Loop regions (set start/end to focus on a section)
-- [ ] Session recording (record live session for later review)
+- [ ] DAW-style timeline view with chord + raga layers
+- [ ] File upload with drag-and-drop (MIDI + audio)
+- [ ] Rules engine feedback + A/B section comparison
+- [ ] Loop regions + session recording
 - [ ] **60fps rendering, zero lag**
 
 ### 3.7 Export — PDF Chord Sheets
@@ -291,7 +298,6 @@
 - [ ] Integrate `libharu` for PDF generation
 - [ ] Render chord names, diagrams, beat markers
 - [ ] Multi-page support for long pieces
-- [ ] Professional layout and formatting
 
 ### 3.8 Phase 3 Validation
 

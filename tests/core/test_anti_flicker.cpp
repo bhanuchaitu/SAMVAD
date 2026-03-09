@@ -153,8 +153,9 @@ TEST_CASE("Retro-correction: late arriving note corrects chord", "[core][anti-fl
 
     REQUIRE(buffer.wasRetroCorrected());
     auto corrected = buffer.getRetroCorrectedChord();
-    REQUIRE(corrected.root == PitchClass::A);
-    REQUIRE(corrected.quality == ChordQuality::Minor7);
+    REQUIRE(corrected.has_value());
+    REQUIRE(corrected->root == PitchClass::A);
+    REQUIRE(corrected->quality == ChordQuality::Minor7);
 }
 
 TEST_CASE("Retro-correction: no flicker on retro-correct", "[core][anti-flicker][retro]")

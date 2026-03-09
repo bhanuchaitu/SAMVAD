@@ -84,12 +84,12 @@ TEST_CASE("Accuracy: 50 fundamental chords at 95%+ accuracy", "[accuracy]")
         {"B Minor",  makePCS({11, 2, 6}),  PitchClass::B,  PitchClass::B,  ChordQuality::Minor},
 
         // --- Dominant 7ths (6) ---
-        {"C7",  makePCS({0, 4, 7, 10}),  PitchClass::C, PitchClass::C, ChordQuality::Dom7},
-        {"D7",  makePCS({2, 6, 9, 0}),   PitchClass::D, PitchClass::D, ChordQuality::Dom7},
-        {"E7",  makePCS({4, 8, 11, 2}),  PitchClass::E, PitchClass::E, ChordQuality::Dom7},
-        {"G7",  makePCS({7, 11, 2, 5}),  PitchClass::G, PitchClass::G, ChordQuality::Dom7},
-        {"A7",  makePCS({9, 1, 4, 7}),   PitchClass::A, PitchClass::A, ChordQuality::Dom7},
-        {"Bb7", makePCS({10, 2, 5, 8}),  PitchClass::As, PitchClass::As, ChordQuality::Dom7},
+        {"C7",  makePCS({0, 4, 7, 10}),  PitchClass::C, PitchClass::C, ChordQuality::Dominant7},
+        {"D7",  makePCS({2, 6, 9, 0}),   PitchClass::D, PitchClass::D, ChordQuality::Dominant7},
+        {"E7",  makePCS({4, 8, 11, 2}),  PitchClass::E, PitchClass::E, ChordQuality::Dominant7},
+        {"G7",  makePCS({7, 11, 2, 5}),  PitchClass::G, PitchClass::G, ChordQuality::Dominant7},
+        {"A7",  makePCS({9, 1, 4, 7}),   PitchClass::A, PitchClass::A, ChordQuality::Dominant7},
+        {"Bb7", makePCS({10, 2, 5, 8}),  PitchClass::As, PitchClass::As, ChordQuality::Dominant7},
 
         // --- Minor 7ths (4) ---
         {"Cm7",  makePCS({0, 3, 7, 10}),  PitchClass::C, PitchClass::C, ChordQuality::Minor7},
@@ -98,20 +98,20 @@ TEST_CASE("Accuracy: 50 fundamental chords at 95%+ accuracy", "[accuracy]")
         {"Am7",  makePCS({9, 0, 4, 7}),   PitchClass::A, PitchClass::A, ChordQuality::Minor7},
 
         // --- Major 7ths (4) ---
-        {"Cmaj7", makePCS({0, 4, 7, 11}),  PitchClass::C, PitchClass::C,  ChordQuality::Maj7},
-        {"Fmaj7", makePCS({5, 9, 0, 4}),   PitchClass::F, PitchClass::F,  ChordQuality::Maj7},
-        {"Gmaj7", makePCS({7, 11, 2, 6}),  PitchClass::G, PitchClass::G,  ChordQuality::Maj7},
-        {"Bbmaj7",makePCS({10, 2, 5, 9}),  PitchClass::As, PitchClass::As, ChordQuality::Maj7},
+        {"Cmaj7", makePCS({0, 4, 7, 11}),  PitchClass::C, PitchClass::C,  ChordQuality::Major7},
+        {"Fmaj7", makePCS({5, 9, 0, 4}),   PitchClass::F, PitchClass::F,  ChordQuality::Major7},
+        {"Gmaj7", makePCS({7, 11, 2, 6}),  PitchClass::G, PitchClass::G,  ChordQuality::Major7},
+        {"Bbmaj7",makePCS({10, 2, 5, 9}),  PitchClass::As, PitchClass::As, ChordQuality::Major7},
 
         // --- Diminished (4) ---
-        {"Bdim",  makePCS({11, 2, 5}),     PitchClass::B,  PitchClass::B,  ChordQuality::Dim},
-        {"F#dim", makePCS({6, 9, 0}),      PitchClass::Fs, PitchClass::Fs, ChordQuality::Dim},
-        {"C#dim", makePCS({1, 4, 7}),      PitchClass::Cs, PitchClass::Cs, ChordQuality::Dim},
-        {"Edim",  makePCS({4, 7, 10}),     PitchClass::E,  PitchClass::E,  ChordQuality::Dim},
+        {"Bdim",  makePCS({11, 2, 5}),     PitchClass::B,  PitchClass::B,  ChordQuality::Diminished},
+        {"F#dim", makePCS({6, 9, 0}),      PitchClass::Fs, PitchClass::Fs, ChordQuality::Diminished},
+        {"C#dim", makePCS({1, 4, 7}),      PitchClass::Cs, PitchClass::Cs, ChordQuality::Diminished},
+        {"Edim",  makePCS({4, 7, 10}),     PitchClass::E,  PitchClass::E,  ChordQuality::Diminished},
 
         // --- Augmented (2) ---
-        {"Caug", makePCS({0, 4, 8}), PitchClass::C, PitchClass::C, ChordQuality::Aug},
-        {"Eaug", makePCS({4, 8, 0}), PitchClass::E, PitchClass::E, ChordQuality::Aug},
+        {"Caug", makePCS({0, 4, 8}), PitchClass::C, PitchClass::C, ChordQuality::Augmented},
+        {"Eaug", makePCS({4, 8, 0}), PitchClass::E, PitchClass::E, ChordQuality::Augmented},
 
         // --- Sus4 / Sus2 (4) ---
         {"Csus4", makePCS({0, 5, 7}), PitchClass::C, PitchClass::C, ChordQuality::Sus4},
@@ -120,8 +120,8 @@ TEST_CASE("Accuracy: 50 fundamental chords at 95%+ accuracy", "[accuracy]")
         {"Gsus2", makePCS({7, 9, 2}), PitchClass::G, PitchClass::G, ChordQuality::Sus2},
 
         // --- Dim7 (2) ---
-        {"Bdim7",  makePCS({11, 2, 5, 8}), PitchClass::B,  PitchClass::B,  ChordQuality::Dim7},
-        {"Fdim7",  makePCS({5, 8, 11, 2}), PitchClass::F,  PitchClass::F,  ChordQuality::Dim7},
+        {"Bdim7",  makePCS({11, 2, 5, 8}), PitchClass::B,  PitchClass::B,  ChordQuality::Diminished7},
+        {"Fdim7",  makePCS({5, 8, 11, 2}), PitchClass::F,  PitchClass::F,  ChordQuality::Diminished7},
     };
     // clang-format on
 
@@ -202,8 +202,8 @@ TEST_CASE("Accuracy: ii-V-I jazz progression in all 12 keys", "[accuracy]")
 
         std::vector<ProgChord> progression = {
             {2, ChordQuality::Minor7, {0, 3, 7, 10}},
-            {7, ChordQuality::Dom7, {0, 4, 7, 10}},
-            {0, ChordQuality::Maj7, {0, 4, 7, 11}},
+            {7, ChordQuality::Dominant7, {0, 4, 7, 10}},
+            {0, ChordQuality::Major7, {0, 4, 7, 11}},
         };
 
         for (const auto &pc : progression)
@@ -382,11 +382,9 @@ TEST_CASE("Combined: 50 progressions with zero flicker and high accuracy", "[acc
         if (key < 12)
             progression.push_back({static_cast<PitchClass>((key + 9) % 12), ChordQuality::Minor});
     }
-    // Pad to 50
-    for (int key = 0; key < 12 && progression.size() < 50; ++key)
-    {
-        progression.push_back({static_cast<PitchClass>(key), ChordQuality::Dom7});
-    }
+    // Pad to exactly 50
+    while (progression.size() < 50)
+        progression.push_back({static_cast<PitchClass>(progression.size() % 12), ChordQuality::Dominant7});
     while (progression.size() > 50)
         progression.pop_back();
 
@@ -409,7 +407,7 @@ TEST_CASE("Combined: 50 progressions with zero flicker and high accuracy", "[acc
             pcs.set(static_cast<PitchClass>((r + 3) % 12));
             pcs.set(static_cast<PitchClass>((r + 7) % 12));
         }
-        else if (quality == ChordQuality::Dom7)
+        else if (quality == ChordQuality::Dominant7)
         {
             pcs.set(static_cast<PitchClass>(r));
             pcs.set(static_cast<PitchClass>((r + 4) % 12));

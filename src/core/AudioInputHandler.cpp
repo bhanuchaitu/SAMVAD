@@ -32,6 +32,7 @@ namespace samvad
     bool AudioInputHandler::openDevice(const std::string &deviceName,
                                        double sampleRate, int bufferSize)
     {
+        (void)bufferSize;
         closeDevice();
 
         juce::String error = deviceManager_.initialise(

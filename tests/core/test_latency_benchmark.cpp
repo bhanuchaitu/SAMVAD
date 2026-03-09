@@ -23,43 +23,42 @@ TEST_CASE("LatencyProfiler: basic recording", "[latency][benchmark]")
 {
     LatencyProfiler profiler;
 
-    profiler.record(1, 1.5, "test");
-    profiler.record(2, 2.0, "test");
-    profiler.record(3, 1.0, "test");
+    profiler.record(1.5, 1, "test");
+    profiler.record(2.0, 2, "test");
+    profiler.record(1.0, 3, "test");
 
     auto stats = profiler.getStats("test");
-    REQUIRE(stats.sampleCount == 3);
-    REQUIRE(stats.min <= 1.0);
-    REQUIRE(stats.max >= 2.0);
+    REQUIRE(stats.totalSamples == 3);
+    REQUIRE(stats.minMs <= 1.0);
+    REQUIRE(stats.maxMs >= 2.0);
 }
 
 TEST_CASE("LatencyProfiler: per-label isolation", "[latency][benchmark]")
 {
     LatencyProfiler profiler;
 
-    profiler.record(1, 1.0, "western");
-    profiler.record(2, 5.0, "indian");
+    profiler.record(1.0, 1, "western");
+    profiler.record(5.0, 2, "indian");
 
     auto westernStats = profiler.getStats("western");
     auto indianStats = profiler.getStats("indian");
 
-    REQUIRE(westernStats.sampleCount == 1);
-    REQUIRE(indianStats.sampleCount == 1);
-    REQUIRE_THAT(westernStats.avg, Catch::Matchers::WithinAbs(1.0, 0.1));
-    REQUIRE_THAT(indianStats.avg, Catch::Matchers::WithinAbs(5.0, 0.1));
+    REQUIRE(westernStats.totalSamples == 1);
+    REQUIRE(indianStats.totalSamples == 1);
+    REQUIRE_THAT(westernStats.avgMs, Catch::Matchers::WithinAbs(1.0, 0.1));
+    REQUIRE_THAT(indianStats.avgMs, Catch::Matchers::WithinAbs(5.0, 0.1));
 }
 
 TEST_CASE("LatencyProfiler: threshold overshoot tracking", "[latency][benchmark]")
 {
-    LatencyProfiler profiler;
-    profiler.setThresholdMs(5.0);
+    LatencyProfiler profiler(5.0);
 
     // 3 under threshold, 2 over
-    profiler.record(1, 2.0, "test");
-    profiler.record(2, 3.0, "test");
-    profiler.record(3, 4.0, "test");
-    profiler.record(4, 6.0, "test"); // Over
-    profiler.record(5, 8.0, "test"); // Over
+    profiler.record(2.0, 1, "test");
+    profiler.record(3.0, 2, "test");
+    profiler.record(4.0, 3, "test");
+    profiler.record(6.0, 4, "test"); // Over
+    profiler.record(8.0, 5, "test"); // Over
 
     auto stats = profiler.getStats("test");
     REQUIRE(stats.overshoots == 2);
@@ -73,25 +72,25 @@ TEST_CASE("LatencyProfiler: percentile computation", "[latency][benchmark]")
     // Feed 100 samples: 1.0..100.0 ms
     for (int i = 1; i <= 100; ++i)
     {
-        profiler.record(static_cast<uint64_t>(i), static_cast<double>(i), "test");
+        profiler.record(static_cast<double>(i), static_cast<uint64_t>(i), "test");
     }
 
     auto stats = profiler.getStats("test");
-    REQUIRE(stats.sampleCount == 100);
-    REQUIRE(stats.min <= 1.0);
-    REQUIRE(stats.max >= 100.0);
+    REQUIRE(stats.totalSamples == 100);
+    REQUIRE(stats.minMs <= 1.0);
+    REQUIRE(stats.maxMs >= 100.0);
 
     // p95 should be around 95
-    REQUIRE(stats.p95 >= 90.0);
-    REQUIRE(stats.p95 <= 100.0);
+    REQUIRE(stats.p95Ms >= 90.0);
+    REQUIRE(stats.p95Ms <= 100.0);
 
     // p99 should be around 99
-    REQUIRE(stats.p99 >= 95.0);
-    REQUIRE(stats.p99 <= 100.0);
+    REQUIRE(stats.p99Ms >= 95.0);
+    REQUIRE(stats.p99Ms <= 100.0);
 
     // Median should be around 50
-    REQUIRE(stats.median >= 40.0);
-    REQUIRE(stats.median <= 60.0);
+    REQUIRE(stats.medianMs >= 40.0);
+    REQUIRE(stats.medianMs <= 60.0);
 }
 
 TEST_CASE("LatencyProfiler: ScopedLatencyMeasure RAII", "[latency][benchmark]")
@@ -99,44 +98,43 @@ TEST_CASE("LatencyProfiler: ScopedLatencyMeasure RAII", "[latency][benchmark]")
     LatencyProfiler profiler;
 
     {
-        ScopedLatencyMeasure measure(profiler, "scoped_test");
+        ScopedLatencyMeasure measure(profiler, 0, "scoped_test");
         // Simulate ~1ms work
         std::this_thread::sleep_for(std::chrono::milliseconds(1));
     }
 
     auto stats = profiler.getStats("scoped_test");
-    REQUIRE(stats.sampleCount == 1);
-    REQUIRE(stats.avg >= 0.5); // At least 0.5ms (sleep + overhead)
-    REQUIRE(stats.avg < 50.0); // Sanity upper bound
+    REQUIRE(stats.totalSamples == 1);
+    REQUIRE(stats.avgMs >= 0.5); // At least 0.5ms (sleep + overhead)
+    REQUIRE(stats.avgMs < 50.0); // Sanity upper bound
 }
 
 TEST_CASE("LatencyProfiler: reset clears all data", "[latency][benchmark]")
 {
     LatencyProfiler profiler;
-    profiler.record(1, 5.0, "test");
+    profiler.record(5.0, 1, "test");
 
     auto stats = profiler.getStats("test");
-    REQUIRE(stats.sampleCount == 1);
+    REQUIRE(stats.totalSamples == 1);
 
     profiler.reset();
 
     auto afterReset = profiler.getStats("test");
-    REQUIRE(afterReset.sampleCount == 0);
+    REQUIRE(afterReset.totalSamples == 0);
 }
 
 TEST_CASE("LatencyProfiler: alert callback on overshoot", "[latency][benchmark]")
 {
-    LatencyProfiler profiler;
-    profiler.setThresholdMs(5.0);
+    LatencyProfiler profiler(5.0);
 
     int alertCount = 0;
-    profiler.setAlertCallback([&alertCount](uint64_t, double, const std::string &)
+    profiler.setAlertCallback([&alertCount](const LatencyRecord &, const LatencyStats &)
                               { ++alertCount; });
 
-    profiler.record(1, 3.0, "test"); // Under
-    profiler.record(2, 7.0, "test"); // Over → alert
-    profiler.record(3, 2.0, "test"); // Under
-    profiler.record(4, 9.0, "test"); // Over → alert
+    profiler.record(3.0, 1, "test"); // Under
+    profiler.record(7.0, 2, "test"); // Over → alert
+    profiler.record(2.0, 3, "test"); // Under
+    profiler.record(9.0, 4, "test"); // Over → alert
 
     REQUIRE(alertCount == 2);
 }
@@ -235,8 +233,7 @@ TEST_CASE("Benchmark: Full pipeline (detect + buffer) < 5ms", "[latency][benchma
     pcs.set(PitchClass::B);
 
     constexpr int ITERATIONS = 1000;
-    LatencyProfiler profiler;
-    profiler.setThresholdMs(5.0);
+    LatencyProfiler profiler(5.0);
 
     for (int i = 0; i < ITERATIONS; ++i)
     {
@@ -253,16 +250,16 @@ TEST_CASE("Benchmark: Full pipeline (detect + buffer) < 5ms", "[latency][benchma
 
         auto end = Clock::now();
         double ms = std::chrono::duration<double, std::milli>(end - start).count();
-        profiler.record(static_cast<uint64_t>(i), ms, "pipeline");
+        profiler.record(ms, static_cast<uint64_t>(i), "pipeline");
     }
 
     auto stats = profiler.getStats("pipeline");
-    INFO("Pipeline avg: " << stats.avg << " ms, p95: " << stats.p95
-                          << " ms, p99: " << stats.p99 << " ms, max: " << stats.max << " ms");
+    INFO("Pipeline avg: " << stats.avgMs << " ms, p95: " << stats.p95Ms
+                          << " ms, p99: " << stats.p99Ms << " ms, max: " << stats.maxMs << " ms");
     INFO("Pass rate (< 5ms): " << stats.passRate() << "%");
 
-    REQUIRE(stats.avg < 5.0);
-    REQUIRE(stats.p95 < 5.0);
+    REQUIRE(stats.avgMs < 5.0);
+    REQUIRE(stats.p95Ms < 5.0);
     REQUIRE(stats.passRate() >= 99.0);
 }
 
@@ -278,17 +275,17 @@ TEST_CASE("Benchmark: UIMessageQueue throughput", "[latency][benchmark]")
     for (int i = 0; i < ITERATIONS; ++i)
     {
         UIChordUpdate cu;
-        cu.chordName = "C Major";
-        cu.confidence = 0.95;
+        cu.chord.root = PitchClass::C;
+        cu.chord.quality = ChordQuality::Major;
+        cu.confidence = 0.95f;
         queue.push(cu);
     }
     auto pushEnd = Clock::now();
 
     // Pop throughput
-    UIMessage msg;
     int popped = 0;
     auto popStart = Clock::now();
-    while (queue.tryPop(msg))
+    while (queue.tryPop().has_value())
     {
         ++popped;
     }
@@ -317,7 +314,7 @@ TEST_CASE("Benchmark: LatencyProfiler recording overhead < 0.01ms", "[latency][b
     auto start = Clock::now();
     for (int i = 0; i < ITERATIONS; ++i)
     {
-        profiler.record(static_cast<uint64_t>(i), static_cast<double>(i) * 0.001, "bench");
+        profiler.record(static_cast<double>(i) * 0.001, static_cast<uint64_t>(i), "bench");
     }
     auto end = Clock::now();
 

@@ -15,8 +15,7 @@ TEST_CASE("LockFreeQueue basic push/pop", "[core][queue]")
 
     SECTION("Empty queue")
     {
-        int val;
-        REQUIRE_FALSE(q.tryPop(val));
+        REQUIRE_FALSE(q.tryPop().has_value());
         REQUIRE(q.sizeApprox() == 0);
     }
 
@@ -25,9 +24,9 @@ TEST_CASE("LockFreeQueue basic push/pop", "[core][queue]")
         REQUIRE(q.tryPush(42));
         REQUIRE(q.sizeApprox() == 1);
 
-        int val = 0;
-        REQUIRE(q.tryPop(val));
-        REQUIRE(val == 42);
+        auto opt = q.tryPop();
+        REQUIRE(opt.has_value());
+        REQUIRE(*opt == 42);
         REQUIRE(q.sizeApprox() == 0);
     }
 
@@ -50,9 +49,9 @@ TEST_CASE("LockFreeQueue basic push/pop", "[core][queue]")
         }
         for (int i = 0; i < 10; ++i)
         {
-            int val;
-            REQUIRE(q.tryPop(val));
-            REQUIRE(val == i);
+            auto opt = q.tryPop();
+            REQUIRE(opt.has_value());
+            REQUIRE(*opt == i);
         }
     }
 
@@ -62,8 +61,7 @@ TEST_CASE("LockFreeQueue basic push/pop", "[core][queue]")
         q.tryPush(2);
         q.reset();
         REQUIRE(q.sizeApprox() == 0);
-        int val;
-        REQUIRE_FALSE(q.tryPop(val));
+        REQUIRE_FALSE(q.tryPop().has_value());
     }
 }
 
@@ -87,9 +85,9 @@ TEST_CASE("LockFreeQueue concurrent SPSC", "[core][queue][threading]")
                          {
         int count = 0;
         while (count < NUM_ITEMS) {
-            int val;
-            if (q.tryPop(val)) {
-                received.push_back(val);
+            auto opt = q.tryPop();
+            if (opt.has_value()) {
+                received.push_back(*opt);
                 ++count;
             } else {
                 std::this_thread::yield();
@@ -118,10 +116,10 @@ TEST_CASE("LockFreeQueue with NoteEvent", "[core][queue]")
 
     REQUIRE(q.tryPush(event));
 
-    NoteEvent result;
-    REQUIRE(q.tryPop(result));
-    REQUIRE(result.note == 60);
-    REQUIRE(result.velocity == 100);
-    REQUIRE(result.isNoteOn == true);
-    REQUIRE(result.timestamp == 1.5);
+    auto opt = q.tryPop();
+    REQUIRE(opt.has_value());
+    REQUIRE(opt->note == 60);
+    REQUIRE(opt->velocity == 100);
+    REQUIRE(opt->isNoteOn == true);
+    REQUIRE(opt->timestamp == 1.5);
 }

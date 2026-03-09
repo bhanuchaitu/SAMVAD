@@ -258,9 +258,10 @@ namespace samvad
             return events;
 
         // Read header
-        uint16_t format = (data[8] << 8) | data[9];
-        uint16_t numTracks = (data[10] << 8) | data[11];
-        uint16_t ticksPerBeat = (data[12] << 8) | data[13];
+        uint16_t format = static_cast<uint16_t>((data[8] << 8) | data[9]);
+        (void)format; // MIDI format type (0/1/2) — not needed for event extraction
+        uint16_t numTracks = static_cast<uint16_t>((data[10] << 8) | data[11]);
+        uint16_t ticksPerBeat = static_cast<uint16_t>((data[12] << 8) | data[13]);
 
         if (ticksPerBeat == 0)
             return events;
@@ -334,9 +335,10 @@ namespace samvad
                     if (metaType == 0x51 && metaLen == 3 && pos + 3 <= trackEnd)
                     {
                         microsecondsPerBeat =
-                            (static_cast<double>(data[pos]) << 16) |
-                            (static_cast<double>(data[pos + 1]) << 8) |
-                            static_cast<double>(data[pos + 2]);
+                            static_cast<double>(
+                                (static_cast<uint32_t>(data[pos]) << 16) |
+                                (static_cast<uint32_t>(data[pos + 1]) << 8) |
+                                static_cast<uint32_t>(data[pos + 2]));
                         tickDuration = microsecondsPerBeat / (ticksPerBeat * 1000000.0);
                     }
 

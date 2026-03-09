@@ -324,7 +324,9 @@ namespace samvad
     struct RagaCandidate
     {
         std::string ragaId;
+        std::string ragaName;  // Display name (Phase 2)
         std::string tradition; // "hindustani" or "carnatic"
+        std::string thaat;     // Parent thaat (Phase 2)
         float confidence = 0.0f;
         bool hasForbiddenNotes = false;
         std::vector<std::string> matchedPhrases;

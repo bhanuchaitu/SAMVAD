@@ -159,7 +159,7 @@ namespace samvad
 
         while (running_)
         {
-            ScopedLatencyMeasure measure(latencyProfiler_, "western_brain");
+            ScopedLatencyMeasure measure(latencyProfiler_, frameCounter_, "western_brain");
             auto cycleStart = Clock::now();
 
             // Get current note state
@@ -196,8 +196,7 @@ namespace samvad
                                       Clock::now() - cycleStart)
                                       .count();
                 UILatencyUpdate lu;
-                lu.currentMs = elapsed_us;
-                lu.averageMs = avgLatencyMs_.load();
+                lu.avgMs = elapsed_us;
                 lu.maxMs = maxLatencyMs_.load();
                 uiMessageQueue_->push(lu);
             }
@@ -218,12 +217,12 @@ namespace samvad
 
         while (running_)
         {
-            ScopedLatencyMeasure measure(latencyProfiler_, "indian_brain");
+            ScopedLatencyMeasure measure(latencyProfiler_, frameCounter_, "indian_brain");
             auto cycleStart = Clock::now();
 
             if (ragaDetector_)
             {
-                RagaDetectionResult ragaResult = ragaDetector_->detect();
+                RagaDetectionResult ragaResult = ragaDetector_->detect_legacy();
 
                 // Merge raga result into latest DetectionResult
                 {
@@ -232,12 +231,10 @@ namespace samvad
                 }
 
                 // Push raga update to UI
-                if (uiMessageQueue_ && !ragaResult.topCandidates.empty())
+                if (uiMessageQueue_ && !ragaResult.candidates.empty())
                 {
                     UIRagaUpdate ru;
-                    ru.ragaName = ragaResult.topCandidates[0].ragaName;
-                    ru.confidence = ragaResult.topCandidates[0].confidence;
-                    ru.thaat = ragaResult.topCandidates[0].thaat;
+                    ru.result = ragaResult;
                     uiMessageQueue_->push(ru);
                 }
             }
@@ -276,7 +273,7 @@ namespace samvad
         result.latencyMs = latency;
 
         // Record in profiler
-        latencyProfiler_.record(result.frameId, latency, "detection");
+        latencyProfiler_.record(latency, result.frameId, "detection");
 
         // Update running stats
         double currentAvg = avgLatencyMs_.load();
@@ -302,9 +299,9 @@ namespace samvad
         if (uiMessageQueue_)
         {
             UIChordUpdate cu;
-            cu.chordName = result.chord.name;
-            cu.confidence = 0.0; // Will be set by confidence system
-            cu.isRetroCorrected = temporalBuffer_.wasRetroCorrected();
+            cu.chord = result.chord;
+            cu.confidence = result.chord.confidence;
+            cu.latencyMs = result.latencyMs;
             uiMessageQueue_->push(cu);
         }
 

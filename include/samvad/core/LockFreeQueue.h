@@ -9,6 +9,11 @@
 #include <optional>
 #include <cstddef>
 
+#if defined(_MSC_VER)
+#pragma warning(push)
+#pragma warning(disable : 4324) // structure was padded due to alignment specifier
+#endif
+
 namespace samvad
 {
 
@@ -104,3 +109,7 @@ namespace samvad
     };
 
 } // namespace samvad
+
+#if defined(_MSC_VER)
+#pragma warning(pop)
+#endif

@@ -43,7 +43,7 @@ TEST_CASE("RootDetector basic detection", "[western][root]")
 
     SECTION("Empty set")
     {
-        auto root = detector.detect(PitchClassSet{});
+        [[maybe_unused]] auto root = detector.detect(PitchClassSet{});
         REQUIRE(detector.lastConfidence() == 0.0f);
     }
 }

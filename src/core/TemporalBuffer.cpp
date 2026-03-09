@@ -68,6 +68,7 @@ namespace samvad
             int count = 0;
             float maxConfidence = 0.0f;
             Chord bestChord;
+            double lastTimestamp = 0.0; // timestamp of the most-recent detection for this chord
         };
 
         std::vector<ChordVote> votes;
@@ -85,10 +86,12 @@ namespace samvad
                     it->maxConfidence = det.confidence;
                     it->bestChord = det;
                 }
+                if (det.timestamp > it->lastTimestamp)
+                    it->lastTimestamp = det.timestamp;
             }
             else
             {
-                votes.push_back({key, 1, det.confidence, det});
+                votes.push_back({key, 1, det.confidence, det, det.timestamp});
             }
         }
 
@@ -103,7 +106,10 @@ namespace samvad
                                        {
                                            if (a.count != b.count)
                                                return a.count < b.count;
-                                           return a.maxConfidence < b.maxConfidence;
+                                           if (a.maxConfidence != b.maxConfidence)
+                                               return a.maxConfidence < b.maxConfidence;
+                                           // Tiebreak: prefer the most recently seen chord
+                                           return a.lastTimestamp < b.lastTimestamp;
                                        });
 
         // Check stability criteria
@@ -176,8 +182,8 @@ namespace samvad
             // The new detection arrived within the correction window.
             // Retro-correct: replace the stable chord with the corrected one.
             // Example: Cmaj → Am7/C (when A note arrives within 100ms of C-E-G)
-            retroCorrectedChord_ = stableChord_; // Save the old chord
             stableChord_ = correctedChord;
+            retroCorrectedChord_ = correctedChord; // Store what we corrected TO
             wasRetroCorrected_ = true;
 
             // Also update the last detection in the window

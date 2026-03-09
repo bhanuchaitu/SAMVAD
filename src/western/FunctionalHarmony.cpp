@@ -116,7 +116,7 @@ namespace samvad
         std::array<float, 12> rootDist{};
         for (const auto &chord : chords)
         {
-            float weight = chord.confidence * chord.duration;
+            float weight = static_cast<float>(chord.confidence * chord.duration);
             rootDist[static_cast<int>(chord.root)] += weight;
         }
 

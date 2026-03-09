@@ -1,53 +1,101 @@
 // ============================================================================
-// SAMVAD — Gamaka Detector
-// Detects ornamentations (gamakas) in melodic lines
+// SAMVAD — Gamaka Detector (Phase 2)
+// Classifies all 6 gamaka types from pitch-bend / note patterns
 // ============================================================================
 #pragma once
 
 #include "samvad/common/MusicTypes.h"
 #include <vector>
+#include <deque>
+#include <optional>
 
 namespace samvad
 {
 
-    /// A detected gamaka event.
     struct GamakaEvent
     {
-        GamakaType type;
+        GamakaType type = GamakaType::None;
         Swara baseSwara;
-        Swara targetSwara;      // For kampita, jaru, etc.
-        float intensity = 0.0f; // 0.0–1.0
+        Swara targetSwara;           // For jaru/meend
+        float intensity = 0.0f;      // 0–1
+        float deviationCents = 0.0f; // Current pitch deviation
         double startTime = 0.0;
         double duration = 0.0;
     };
 
-    /// Detects gamakas (ornamentations) from pitch bend / velocity patterns.
+    /// Pitch-bend event (from MIDI pitch wheel or continuous controller).
+    struct PitchBendEvent
+    {
+        float centsFromBase = 0.0f; // −200 … +200 typically
+        double timestamp = 0.0;
+    };
+
     class GamakaDetector
     {
     public:
         GamakaDetector();
         ~GamakaDetector();
 
-        /// Process a note event and detect any associated gamaka.
+        // ---- Input ----------------------------------------------------------
+
+        /// Process a note-on/off event.
         void processNote(const NoteEvent &event);
 
-        /// Get detected gamakas since last call to consume().
+        /// Process a pitch-bend message (called from MIDI thread).
+        void processPitchBend(const PitchBendEvent &bend);
+
+        // ---- Output ---------------------------------------------------------
+
+        /// Consume detected gamakas since last call.
         [[nodiscard]] std::vector<GamakaEvent> consume();
 
-        /// Check if a gamaka is currently active.
-        [[nodiscard]] bool isActive() const;
+        /// Non-destructive peek at current gamakas.
+        [[nodiscard]] const std::vector<GamakaEvent> &peek() const;
 
-        /// Reset state.
+        [[nodiscard]] bool isActive() const;
         void reset();
 
-        /// Set sensitivity (0.0 = less sensitive, 1.0 = most sensitive).
-        void setSensitivity(float sensitivity);
+        // ---- Configuration --------------------------------------------------
+        void setSensitivity(float s);          // 0.0 – 1.0, default 0.5
+        void setMinKampitaOscillations(int n); // default 2
+        void setGlideThresholdCents(float c);  // default 50
 
     private:
+        // ---- Detection algorithms -------------------------------------------
+        [[nodiscard]] std::optional<GamakaEvent>
+        detectKampita(const std::deque<PitchBendEvent> &bends,
+                      Swara base) const; // oscillation
+
+        [[nodiscard]] std::optional<GamakaEvent>
+        detectAndolan(const std::deque<PitchBendEvent> &bends,
+                      Swara base) const; // slow oscillation
+
+        [[nodiscard]] std::optional<GamakaEvent>
+        detectJaru(const std::deque<PitchBendEvent> &bends,
+                   Swara from, Swara to) const; // slide
+
+        [[nodiscard]] std::optional<GamakaEvent>
+        detectMeend(const std::deque<PitchBendEvent> &bends,
+                    Swara from, Swara to) const; // glide
+
+        [[nodiscard]] std::optional<GamakaEvent>
+        detectNokku(const NoteEvent &ev,
+                    Swara base) const; // stressed touch
+
+        [[nodiscard]] std::optional<GamakaEvent>
+        detectKan(const std::deque<NoteEvent> &notes,
+                  Swara base) const; // grace note
+
         float sensitivity_ = 0.5f;
+        int minKampitaOscil_ = 2;
+        float glideThresholdCents_ = 50.0f;
+
+        std::deque<NoteEvent> recentNotes_;      // last 16 note events
+        std::deque<PitchBendEvent> recentBends_; // last 64 bend events
         std::vector<GamakaEvent> pendingGamakas_;
-        std::vector<NoteEvent> recentNotes_;
-        static constexpr size_t kRecentNotesWindow = 16;
+
+        static constexpr size_t kMaxNotes = 16;
+        static constexpr size_t kMaxBends = 64;
     };
 
 } // namespace samvad

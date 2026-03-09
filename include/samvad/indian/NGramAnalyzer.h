@@ -1,45 +1,82 @@
 // ============================================================================
-// SAMVAD — N-Gram Analyzer
-// Phrase-based raga identification using n-gram patterns
+// SAMVAD — N-Gram Analyzer (Phase 2)
+// Phrase-based raga identification with weighted scoring
 // ============================================================================
 #pragma once
 
 #include "samvad/common/MusicTypes.h"
+#include "samvad/indian/RagaDatabase.h"
 #include <vector>
 #include <unordered_map>
 #include <string>
+#include <functional>
 
 namespace samvad
 {
 
-    /// Result of n-gram analysis for a raga candidate.
-    struct NGramScore
+    // =========================================================================
+    // NGram types
+    // =========================================================================
+
+    struct WeightedNGram
     {
-        std::string ragaName;
-        float score = 0.0f;        // Overall match score (0–1)
-        float arohaMatch = 0.0f;   // Ascending phrase match
-        float avarohaMatch = 0.0f; // Descending phrase match
-        int phrasesMatched = 0;    // Number of characteristic phrases found
+        std::vector<Swara> swaras;
+        float weight = 1.0f;   // Duration-weighted occurrence count
+        bool ascending = true; // aroha vs avaroha segment
     };
 
-    /// Analyzes swara sequences using n-gram patterns to identify ragas.
+    struct NGramScore
+    {
+        std::string ragaId;
+        std::string ragaName;
+        float score = 0.0f;         // Total composite score (0–1)
+        float pakadScore = 0.0f;    // Pakad phrase match contribution
+        float arohaScore = 0.0f;    // Ascending pattern match
+        float avarohaScore = 0.0f;  // Descending pattern match
+        float varjyaPenalty = 0.0f; // Penalty for forbidden notes (0–1)
+        int phrasesMatched = 0;
+        std::vector<std::string> matchedPhrases; // Human-readable
+    };
+
+    // =========================================================================
+    // NGramAnalyzer
+    // =========================================================================
+
     class NGramAnalyzer
     {
     public:
         NGramAnalyzer();
         ~NGramAnalyzer();
 
-        /// Analyze a swara sequence and return scored raga candidates.
+        /// Set the raga database (must outlive this analyzer).
+        void setDatabase(const RagaDatabase *db);
+
+        // ---- Core analysis --------------------------------------------------
+
+        /// Analyze a swara sequence against all loaded ragas.
         [[nodiscard]] std::vector<NGramScore> analyze(
             const std::vector<Swara> &sequence,
             int maxResults = 5) const;
 
-        /// Check if a specific phrase exists in the sequence.
-        [[nodiscard]] bool containsPhrase(
+        /// Analyze with explicit timing weights (seconds per note).
+        [[nodiscard]] std::vector<NGramScore> analyzeWeighted(
             const std::vector<Swara> &sequence,
-            const std::vector<Swara> &phrase) const;
+            const std::vector<float> &durations, // per-note duration
+            int maxResults = 5) const;
 
-        /// Get the direction (ascending/descending/mixed) of a sequence.
+        // ---- Individual checkers --------------------------------------------
+
+        /// Check if phrase exists as a contiguous subsequence.
+        [[nodiscard]] static bool containsPhrase(
+            const std::vector<Swara> &sequence,
+            const std::vector<Swara> &phrase);
+
+        /// Count non-overlapping occurrences of phrase in sequence.
+        [[nodiscard]] static int countPhraseOccurrences(
+            const std::vector<Swara> &sequence,
+            const std::vector<Swara> &phrase);
+
+        /// Detect ascending / descending / mixed direction.
         enum class Direction
         {
             Ascending,
@@ -47,17 +84,35 @@ namespace samvad
             Mixed,
             Static
         };
-        [[nodiscard]] Direction getDirection(const std::vector<Swara> &sequence) const;
+        [[nodiscard]] static Direction getDirection(
+            const std::vector<Swara> &sequence);
 
-        /// Set the n-gram sizes to use (default: 3, 4, 5).
+        /// Extract ascending and descending sub-sequences.
+        [[nodiscard]] static std::vector<Swara> extractAscending(
+            const std::vector<Swara> &seq);
+        [[nodiscard]] static std::vector<Swara> extractDescending(
+            const std::vector<Swara> &seq);
+
+        // ---- Configuration --------------------------------------------------
         void setNGramSizes(const std::vector<int> &sizes);
+        void setVarjyaPenaltyWeight(float w); // default 0.4
+        void setPakadBonusWeight(float w);    // default 0.5
 
     private:
-        /// Build n-grams from a sequence.
-        std::vector<std::vector<Swara>> buildNGrams(
-            const std::vector<Swara> &sequence, int n) const;
+        [[nodiscard]] std::vector<WeightedNGram> buildNGrams(
+            const std::vector<Swara> &seq,
+            const std::vector<float> &durations) const;
 
+        [[nodiscard]] float scoreAgainstRaga(
+            const std::vector<WeightedNGram> &ngrams,
+            const std::vector<Swara> &sequence,
+            const RagaDefinition &raga,
+            NGramScore &outScore) const;
+
+        const RagaDatabase *db_ = nullptr;
         std::vector<int> ngramSizes_ = {3, 4, 5};
+        float varjyaWeight_ = 0.4f;
+        float pakadWeight_ = 0.5f;
     };
 
 } // namespace samvad

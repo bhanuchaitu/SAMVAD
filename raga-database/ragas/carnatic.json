@@ -1,0 +1,277 @@
+{
+  "$schema": "../schema/raga_schema.json",
+  "tradition": "carnatic",
+  "ragas": [
+    {
+      "raga_id": "shankarabharana",
+      "name": "Shankarabharana",
+      "tradition": "carnatic",
+      "melakarta_id": 29,
+      "thaat": "Dheerashankarabharana",
+      "arohana": ["Sa", "Ri", "Ga", "Ma", "Pa", "Dha", "Ni", "Sa"],
+      "avarohana": ["Sa", "Ni", "Dha", "Pa", "Ma", "Ga", "Ri", "Sa"],
+      "varjya_swaras": [],
+      "vadi": "Dha",
+      "samvadi": "Ga",
+      "pakad_phrases": [
+        { "phrase": ["Ga", "Ma", "Pa", "Dha", "Ni", "Sa"], "importance": 0.9, "frequency": 0.8 },
+        { "phrase": ["Sa", "Ri", "Ga", "Ma", "Pa"], "importance": 0.7, "frequency": 0.6 },
+        { "phrase": ["Pa", "Ma", "Ga", "Ri", "Sa"], "importance": 0.8, "frequency": 0.7 }
+      ],
+      "gamaka_patterns": [
+        { "swara": "Ni", "type": "kampita", "pitch_deviation_cents": 25, "speed": 0.5 },
+        { "swara": "Ga", "type": "meend", "pitch_deviation_cents": 15, "speed": 0.3 }
+      ],
+      "metadata": {
+        "time_of_day": "afternoon",
+        "rasa": "shringara",
+        "jati": "sampurna",
+        "similar_ragas": ["bilawal", "yaman"]
+      }
+    },
+    {
+      "raga_id": "kalyani",
+      "name": "Kalyani",
+      "tradition": "carnatic",
+      "melakarta_id": 65,
+      "thaat": "Mechakalyani",
+      "arohana": ["Sa", "Ri", "Ga", "ma", "Pa", "Dha", "Ni", "Sa"],
+      "avarohana": ["Sa", "Ni", "Dha", "Pa", "ma", "Ga", "Ri", "Sa"],
+      "varjya_swaras": [],
+      "vadi": "ma",
+      "samvadi": "Sa",
+      "pakad_phrases": [
+        { "phrase": ["Ni", "Sa", "Ri", "ma", "Pa"], "importance": 0.9, "frequency": 0.8 },
+        { "phrase": ["Ga", "ma", "Pa", "Dha", "Ni"], "importance": 0.8, "frequency": 0.7 },
+        { "phrase": ["ma", "Ga", "Ri", "Sa"], "importance": 0.7, "frequency": 0.6 }
+      ],
+      "gamaka_patterns": [
+        { "swara": "ma", "type": "kampita", "pitch_deviation_cents": 20, "speed": 0.6 },
+        { "swara": "Ni", "type": "jaru", "pitch_deviation_cents": 40, "speed": 0.8 }
+      ],
+      "metadata": {
+        "time_of_day": "evening",
+        "rasa": "bhakti",
+        "jati": "sampurna",
+        "similar_ragas": ["yaman", "puriya"]
+      }
+    },
+    {
+      "raga_id": "todi_carnatic",
+      "name": "Todi (Carnatic)",
+      "tradition": "carnatic",
+      "melakarta_id": 8,
+      "thaat": "Hanumatodi",
+      "arohana": ["Sa", "ri", "ga", "Ma", "Pa", "dha", "Ni", "Sa"],
+      "avarohana": ["Sa", "Ni", "dha", "Pa", "Ma", "ga", "ri", "Sa"],
+      "varjya_swaras": [],
+      "vadi": "dha",
+      "samvadi": "ga",
+      "pakad_phrases": [
+        { "phrase": ["ri", "ga", "Ma", "Pa", "dha"], "importance": 0.9, "frequency": 0.8 },
+        { "phrase": ["Sa", "ri", "ga", "ri", "Sa"], "importance": 0.85, "frequency": 0.75 },
+        { "phrase": ["dha", "Ni", "Sa", "Ni", "dha", "Pa"], "importance": 0.8, "frequency": 0.7 }
+      ],
+      "gamaka_patterns": [
+        { "swara": "ri", "type": "andolan", "pitch_deviation_cents": 30, "speed": 0.2 },
+        { "swara": "ga", "type": "kampita", "pitch_deviation_cents": 25, "speed": 0.4 },
+        { "swara": "dha", "type": "andolan", "pitch_deviation_cents": 30, "speed": 0.2 }
+      ],
+      "metadata": {
+        "time_of_day": "morning",
+        "rasa": "karuna",
+        "jati": "sampurna",
+        "similar_ragas": ["todi_hindustani", "bhairavi"]
+      }
+    },
+    {
+      "raga_id": "charukesi",
+      "name": "Charukesi",
+      "tradition": "carnatic",
+      "melakarta_id": 26,
+      "thaat": "Charukheshi",
+      "arohana": ["Sa", "Ri", "Ga", "Ma", "Pa", "dha", "ni", "Sa"],
+      "avarohana": ["Sa", "ni", "dha", "Pa", "Ma", "Ga", "Ri", "Sa"],
+      "varjya_swaras": [],
+      "vadi": "Pa",
+      "samvadi": "Sa",
+      "pakad_phrases": [
+        { "phrase": ["Ga", "Ma", "Pa", "dha", "ni"], "importance": 0.9, "frequency": 0.8 },
+        { "phrase": ["Sa", "Ri", "Ga", "Ma"], "importance": 0.7, "frequency": 0.6 },
+        { "phrase": ["ni", "dha", "Pa", "Ma", "Ga"], "importance": 0.8, "frequency": 0.7 }
+      ],
+      "gamaka_patterns": [
+        { "swara": "dha", "type": "kampita", "pitch_deviation_cents": 25, "speed": 0.5 },
+        { "swara": "ni", "type": "meend", "pitch_deviation_cents": 20, "speed": 0.4 }
+      ],
+      "metadata": {
+        "time_of_day": "night",
+        "rasa": "karuna",
+        "jati": "sampurna",
+        "similar_ragas": ["kafi", "darbari"]
+      }
+    },
+    {
+      "raga_id": "mohanam",
+      "name": "Mohanam",
+      "tradition": "carnatic",
+      "melakarta_id": 65,
+      "thaat": "Mechakalyani janya",
+      "arohana": ["Sa", "Ri", "Ga", "Pa", "Dha", "Sa"],
+      "avarohana": ["Sa", "Dha", "Pa", "Ga", "Ri", "Sa"],
+      "varjya_swaras": ["Ma", "Ni"],
+      "vadi": "Ga",
+      "samvadi": "Dha",
+      "pakad_phrases": [
+        { "phrase": ["Sa", "Ri", "Ga", "Pa", "Dha"], "importance": 0.9, "frequency": 0.85 },
+        { "phrase": ["Dha", "Pa", "Ga", "Ri", "Sa"], "importance": 0.8, "frequency": 0.7 },
+        { "phrase": ["Ga", "Pa", "Dha", "Sa"], "importance": 0.75, "frequency": 0.65 }
+      ],
+      "gamaka_patterns": [
+        { "swara": "Ga", "type": "jaru", "pitch_deviation_cents": 30, "speed": 0.6 },
+        { "swara": "Dha", "type": "kampita", "pitch_deviation_cents": 15, "speed": 0.5 }
+      ],
+      "metadata": {
+        "time_of_day": "evening",
+        "rasa": "shringara",
+        "jati": "audava",
+        "similar_ragas": ["bhoop", "deskar"]
+      }
+    },
+    {
+      "raga_id": "hindolam",
+      "name": "Hindolam",
+      "tradition": "carnatic",
+      "melakarta_id": 20,
+      "thaat": "Natabhairavi janya",
+      "arohana": ["Sa", "ga", "Ma", "dha", "ni", "Sa"],
+      "avarohana": ["Sa", "ni", "dha", "Ma", "ga", "Sa"],
+      "varjya_swaras": ["Ri", "Pa"],
+      "vadi": "Ma",
+      "samvadi": "Sa",
+      "pakad_phrases": [
+        { "phrase": ["Sa", "ga", "Ma", "dha", "ni"], "importance": 0.9, "frequency": 0.85 },
+        { "phrase": ["ni", "dha", "Ma", "ga", "Sa"], "importance": 0.85, "frequency": 0.75 },
+        { "phrase": ["ga", "Ma", "dha", "ni", "Sa"], "importance": 0.8, "frequency": 0.7 }
+      ],
+      "gamaka_patterns": [
+        { "swara": "ga", "type": "andolan", "pitch_deviation_cents": 25, "speed": 0.2 },
+        { "swara": "ni", "type": "kampita", "pitch_deviation_cents": 20, "speed": 0.4 }
+      ],
+      "metadata": {
+        "time_of_day": "early_morning",
+        "rasa": "bhakti",
+        "jati": "audava",
+        "similar_ragas": ["malkauns", "bhopali"]
+      }
+    },
+    {
+      "raga_id": "hamsadhwani_carnatic",
+      "name": "Hamsadhwani (Carnatic)",
+      "tradition": "carnatic",
+      "melakarta_id": 29,
+      "thaat": "Dheerashankarabharana janya",
+      "arohana": ["Sa", "Ri", "Ga", "Pa", "Ni", "Sa"],
+      "avarohana": ["Sa", "Ni", "Pa", "Ga", "Ri", "Sa"],
+      "varjya_swaras": ["Ma", "Dha"],
+      "vadi": "Pa",
+      "samvadi": "Ri",
+      "pakad_phrases": [
+        { "phrase": ["Ni", "Sa", "Ri", "Ga", "Pa"], "importance": 0.95, "frequency": 0.9 },
+        { "phrase": ["Pa", "Ga", "Ri", "Sa", "Ni"], "importance": 0.85, "frequency": 0.75 },
+        { "phrase": ["Ga", "Pa", "Ni", "Sa"], "importance": 0.8, "frequency": 0.7 }
+      ],
+      "gamaka_patterns": [
+        { "swara": "Ni", "type": "kampita", "pitch_deviation_cents": 20, "speed": 0.6 },
+        { "swara": "Ga", "type": "nokku", "pitch_deviation_cents": 15, "speed": 0.8 }
+      ],
+      "metadata": {
+        "time_of_day": "all_time",
+        "rasa": "bhakti",
+        "jati": "audava",
+        "similar_ragas": ["bhoopali", "durga"]
+      }
+    },
+    {
+      "raga_id": "kambhoji",
+      "name": "Kambhoji",
+      "tradition": "carnatic",
+      "melakarta_id": 28,
+      "thaat": "Harikambhoji janya",
+      "arohana": ["Sa", "Ri", "Ga", "Ma", "Pa", "Dha", "Sa"],
+      "avarohana": ["Sa", "ni", "Dha", "Pa", "Ma", "Ga", "Ri", "Sa"],
+      "varjya_swaras": [],
+      "vadi": "Pa",
+      "samvadi": "Sa",
+      "pakad_phrases": [
+        { "phrase": ["Ga", "Ma", "Pa", "Dha", "Sa"], "importance": 0.9, "frequency": 0.8 },
+        { "phrase": ["Sa", "ni", "Dha", "Pa", "Ma", "Ga"], "importance": 0.85, "frequency": 0.75 },
+        { "phrase": ["Ri", "Ga", "Ma", "Pa"], "importance": 0.7, "frequency": 0.6 }
+      ],
+      "gamaka_patterns": [
+        { "swara": "ni", "type": "meend", "pitch_deviation_cents": 20, "speed": 0.3 },
+        { "swara": "Ga", "type": "kampita", "pitch_deviation_cents": 15, "speed": 0.5 }
+      ],
+      "metadata": {
+        "time_of_day": "evening",
+        "rasa": "shringara",
+        "jati": "shadava_sampurna",
+        "similar_ragas": ["khamaj", "des"]
+      }
+    },
+    {
+      "raga_id": "natabhairavi",
+      "name": "Natabhairavi",
+      "tradition": "carnatic",
+      "melakarta_id": 20,
+      "thaat": "Natabhairavi",
+      "arohana": ["Sa", "Ri", "ga", "Ma", "Pa", "dha", "ni", "Sa"],
+      "avarohana": ["Sa", "ni", "dha", "Pa", "Ma", "ga", "Ri", "Sa"],
+      "varjya_swaras": [],
+      "vadi": "Ma",
+      "samvadi": "Sa",
+      "pakad_phrases": [
+        { "phrase": ["Sa", "Ri", "ga", "Ma", "Pa"], "importance": 0.85, "frequency": 0.75 },
+        { "phrase": ["Pa", "dha", "ni", "Sa"], "importance": 0.8, "frequency": 0.7 },
+        { "phrase": ["Ma", "ga", "Ri", "Sa"], "importance": 0.75, "frequency": 0.65 }
+      ],
+      "gamaka_patterns": [
+        { "swara": "ga", "type": "andolan", "pitch_deviation_cents": 25, "speed": 0.25 },
+        { "swara": "dha", "type": "kampita", "pitch_deviation_cents": 20, "speed": 0.4 }
+      ],
+      "metadata": {
+        "time_of_day": "morning",
+        "rasa": "karuna",
+        "jati": "sampurna",
+        "similar_ragas": ["asavari", "bhairavi"]
+      }
+    },
+    {
+      "raga_id": "revati",
+      "name": "Revati",
+      "tradition": "carnatic",
+      "melakarta_id": 14,
+      "thaat": "Vakulabharanam janya",
+      "arohana": ["Sa", "ri", "Ma", "Pa", "ni", "Sa"],
+      "avarohana": ["Sa", "ni", "Pa", "Ma", "ri", "Sa"],
+      "varjya_swaras": ["Ga", "Dha"],
+      "vadi": "ri",
+      "samvadi": "Pa",
+      "pakad_phrases": [
+        { "phrase": ["Sa", "ri", "Ma", "Pa", "ni", "Sa"], "importance": 0.9, "frequency": 0.85 },
+        { "phrase": ["ni", "Pa", "Ma", "ri", "Sa"], "importance": 0.85, "frequency": 0.75 },
+        { "phrase": ["ri", "Ma", "Pa", "ni"], "importance": 0.8, "frequency": 0.7 }
+      ],
+      "gamaka_patterns": [
+        { "swara": "ri", "type": "andolan", "pitch_deviation_cents": 20, "speed": 0.2 },
+        { "swara": "ni", "type": "kampita", "pitch_deviation_cents": 15, "speed": 0.4 }
+      ],
+      "metadata": {
+        "time_of_day": "night",
+        "rasa": "bhakti",
+        "jati": "audava",
+        "similar_ragas": ["bhopali", "hindolam"]
+      }
+    }
+  ]
+}

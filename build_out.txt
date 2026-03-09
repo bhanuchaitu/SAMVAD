@@ -1,0 +1,43 @@
+Microsoft (R) Build Engine version 16.11.2+f32259642 for .NET Framework
+Copyright (C) Microsoft Corporation. All rights reserved.
+
+  Checking File Globs
+  samvad_jam_rc_lib.vcxproj -> C:\Users\BHANU\OneDrive\Desktop\Projects\SAMVAD\build\samvad_jam_rc_lib.dir\Release\samvad_jam_rc_lib.lib
+  Catch2.vcxproj -> C:\Users\BHANU\OneDrive\Desktop\Projects\SAMVAD\build\lib\Release\Catch2.lib
+  Catch2WithMain.vcxproj -> C:\Users\BHANU\OneDrive\Desktop\Projects\SAMVAD\build\lib\Release\Catch2Main.lib
+cl : command line warning D9002: ignoring unknown option '/NXCOMPAT' [C:\Users\BHANU\OneDrive\Desktop\Projects\SAMVAD\build\samvad_core.vcxproj]
+  TemporalBuffer.cpp
+  GamakaDetector.cpp
+  KeyDetector.cpp
+  Generating Code...
+  samvad_core.vcxproj -> C:\Users\BHANU\OneDrive\Desktop\Projects\SAMVAD\build\lib\Release\samvad_core.lib
+cl : command line warning D9002: ignoring unknown option '/NXCOMPAT' [C:\Users\BHANU\OneDrive\Desktop\Projects\SAMVAD\build\samvad_analysis.vcxproj]
+  MidiFileAnalyzer.cpp
+  StructuralAnalyzer.cpp
+  TempoAnalyzer.cpp
+  Generating Code...
+  samvad_analysis.vcxproj -> C:\Users\BHANU\OneDrive\Desktop\Projects\SAMVAD\build\lib\Release\samvad_analysis.lib
+cl : command line warning D9002: ignoring unknown option '/NXCOMPAT' [C:\Users\BHANU\OneDrive\Desktop\Projects\SAMVAD\build\samvad_tests.vcxproj]
+  test_midi_file_analyzer.cpp
+cl : command line warning D9002: ignoring unknown option '/NXCOMPAT' [C:\Users\BHANU\OneDrive\Desktop\Projects\SAMVAD\build\samvad_transcription.vcxproj]
+  AnalysisJsonExporter.cpp
+  test_structural_analyzer.cpp
+  ExactNotePipeline.cpp
+  test_tempo_analyzer.cpp
+  HarmonicBedExtractor.cpp
+  test_accuracy.cpp
+  MidiExporter.cpp
+  test_gamaka_detector.cpp
+  Generating Code...
+  Generating Code...
+  samvad_transcription.vcxproj -> C:\Users\BHANU\OneDrive\Desktop\Projects\SAMVAD\build\lib\Release\samvad_transcription.lib
+  samvad_tests.vcxproj -> C:\Users\BHANU\OneDrive\Desktop\Projects\SAMVAD\build\bin\Release\samvad_tests.exe
+cl : command line warning D9002: ignoring unknown option '/NXCOMPAT' [C:\Users\BHANU\OneDrive\Desktop\Projects\SAMVAD\build\samvad_ui.vcxproj]
+  JamStationComponent.cpp
+  samvad_cli.vcxproj -> C:\Users\BHANU\OneDrive\Desktop\Projects\SAMVAD\build\bin\Release\samvad_cli.exe
+  TimelineView.cpp
+  Generating Code...
+  samvad_ui.vcxproj -> C:\Users\BHANU\OneDrive\Desktop\Projects\SAMVAD\build\lib\Release\samvad_ui.lib
+cl : command line warning D9002: ignoring unknown option '/NXCOMPAT' [C:\Users\BHANU\OneDrive\Desktop\Projects\SAMVAD\build\samvad_jam.vcxproj]
+  JamStationApp.cpp
+  samvad_jam.vcxproj -> C:\Users\BHANU\OneDrive\Desktop\Projects\SAMVAD\build\samvad_jam_artefacts\Release\SAMVAD Jam Station.exe

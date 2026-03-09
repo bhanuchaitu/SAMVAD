@@ -107,6 +107,45 @@ FetchContent_Declare(
 FetchContent_MakeAvailable(Catch2)
 list(APPEND CMAKE_MODULE_PATH ${catch2_SOURCE_DIR}/extras)
 
+# --- ONNX Runtime (Phase 4 — Polyphonic Transcription) ---
+# Set ONNX_RUNTIME_DIR to the path of a pre-built ONNX Runtime SDK, e.g.:
+#   cmake -DONNX_RUNTIME_DIR="C:/onnxruntime" ...
+option(SAMVAD_ENABLE_ONNX "Enable ONNX Runtime for ML-based transcription" OFF)
+if(SAMVAD_ENABLE_ONNX AND DEFINED ONNX_RUNTIME_DIR)
+    find_library(ONNXRUNTIME_LIB
+        NAMES onnxruntime
+        HINTS "${ONNX_RUNTIME_DIR}/lib"
+        REQUIRED
+    )
+    if(ONNXRUNTIME_LIB)
+        message(STATUS "ONNX Runtime found: ${ONNXRUNTIME_LIB}")
+        add_library(onnxruntime SHARED IMPORTED)
+        set_target_properties(onnxruntime PROPERTIES
+            IMPORTED_IMPLIB "${ONNXRUNTIME_LIB}"
+            INTERFACE_INCLUDE_DIRECTORIES "${ONNX_RUNTIME_DIR}/include"
+        )
+        if(WIN32)
+            set_target_properties(onnxruntime PROPERTIES
+                IMPORTED_LOCATION "${ONNX_RUNTIME_DIR}/lib/onnxruntime.dll")
+        endif()
+    else()
+        message(WARNING "SAMVAD_ENABLE_ONNX=ON but onnxruntime not found at ${ONNX_RUNTIME_DIR}")
+        set(SAMVAD_ENABLE_ONNX OFF)
+    endif()
+endif()
+
+# --- nlohmann/json (Phase 2 — JSON raga loading) ---
+option(SAMVAD_ENABLE_JSON "Enable nlohmann/json for raga JSON loading" ON)
+if(SAMVAD_ENABLE_JSON)
+    FetchContent_Declare(
+        nlohmann_json
+        GIT_REPOSITORY https://github.com/nlohmann/json.git
+        GIT_TAG        v3.11.3
+        GIT_SHALLOW    TRUE
+    )
+    FetchContent_MakeAvailable(nlohmann_json)
+endif()
+
 # ============================================================================
 # Core Library — samvad_core
 # ============================================================================
@@ -138,6 +177,11 @@ add_library(samvad_core STATIC
     src/indian/NGramAnalyzer.cpp
     src/indian/GamakaDetector.cpp
     src/indian/RagaDatabase.cpp
+    # Core — Phase 2
+    src/core/HandSeparator.cpp
+    # Western Brain — Phase 2
+    src/western/KeyDetector.cpp
+    src/western/VoiceLeading.cpp
     # Common
     src/common/MusicTypes.cpp
 )
@@ -155,6 +199,11 @@ target_link_libraries(samvad_core PUBLIC
     juce::juce_data_structures
 )
 
+if(SAMVAD_ENABLE_JSON)
+    target_link_libraries(samvad_core PUBLIC nlohmann_json::nlohmann_json)
+    target_compile_definitions(samvad_core PUBLIC SAMVAD_HAS_JSON=1)
+endif()
+
 if(SAMVAD_ENABLE_PYTHON)
     target_link_libraries(samvad_core PUBLIC pybind11::embed)
     target_compile_definitions(samvad_core PUBLIC SAMVAD_PYTHON_ENABLED=1)
@@ -167,16 +216,145 @@ target_compile_definitions(samvad_core PUBLIC
 )
 
 # ============================================================================
+# Analysis Library — samvad_analysis (Phase 3)
+# ============================================================================
+add_library(samvad_analysis STATIC
+    # Phase 3.1 — File Analysis Engine
+    src/analysis/MidiFileAnalyzer.cpp
+    src/analysis/AudioFileAnalyzer.cpp
+    src/analysis/TempoAnalyzer.cpp
+    src/analysis/StructuralAnalyzer.cpp
+    # Phase 3.4 — Confidence Scoring
+    src/analysis/ConfidenceScorer.cpp
+)
+
+target_include_directories(samvad_analysis PUBLIC
+    ${CMAKE_CURRENT_SOURCE_DIR}/include
+)
+
+target_link_libraries(samvad_analysis PUBLIC
+    samvad_core
+    juce::juce_audio_formats
+)
+
+if(SAMVAD_ENABLE_JSON)
+    target_link_libraries(samvad_analysis PUBLIC nlohmann_json::nlohmann_json)
+endif()
+
+# ============================================================================
+# Transcription Library — samvad_transcription (Phase 4 — Exact Note Pipeline)
+# ============================================================================
+add_library(samvad_transcription STATIC
+    # Stage 1: Polyphonic transcription (ONNX / fallback)
+    src/transcription/AudioTranscriber.cpp
+    # Stage 2: Harmonic bed extraction
+    src/transcription/HarmonicBedExtractor.cpp
+    # Stage 3: Microtonal / Indian Brain
+    src/transcription/MicrotonalAnalyzer.cpp
+    # Exports
+    src/transcription/MidiExporter.cpp
+    src/transcription/AnalysisJsonExporter.cpp
+    # Pipeline coordinator
+    src/transcription/ExactNotePipeline.cpp
+)
+
+target_include_directories(samvad_transcription PUBLIC
+    ${CMAKE_CURRENT_SOURCE_DIR}/include
+)
+
+target_link_libraries(samvad_transcription PUBLIC
+    samvad_analysis
+    juce::juce_audio_formats
+    juce::juce_audio_basics
+    juce::juce_core
+)
+
+if(SAMVAD_ENABLE_JSON)
+    target_link_libraries(samvad_transcription PUBLIC nlohmann_json::nlohmann_json)
+    target_compile_definitions(samvad_transcription PUBLIC SAMVAD_HAS_JSON=1)
+endif()
+
+if(SAMVAD_ENABLE_ONNX)
+    target_link_libraries(samvad_transcription PUBLIC onnxruntime)
+    target_compile_definitions(samvad_transcription PUBLIC SAMVAD_HAS_ONNX=1)
+endif()
+
+# ============================================================================
 # Console Application — samvad_cli (Phase 1 test app)
 # ============================================================================
 add_executable(samvad_cli
     src/app/main.cpp
 )
 
-target_link_libraries(samvad_cli PRIVATE samvad_core)
+target_link_libraries(samvad_cli PRIVATE samvad_core samvad_analysis samvad_transcription)
 
 # ============================================================================
-# Tests
+# UI Library — samvad_ui (Phase 3.5)
+# ============================================================================
+add_library(samvad_ui STATIC
+    src/ui/ChordDisplay.cpp
+    src/ui/RagaDisplay.cpp
+    src/ui/ConfidenceMeter.cpp
+    src/ui/ForbiddenNoteWarning.cpp
+    src/ui/PianoKeysDisplay.cpp
+    src/ui/JamStationComponent.cpp
+    # Phase 4 — DAW-style timeline
+    src/ui/TimelineView.cpp
+)
+
+target_include_directories(samvad_ui PUBLIC
+    ${CMAKE_CURRENT_SOURCE_DIR}/include
+)
+
+target_link_libraries(samvad_ui PUBLIC
+    samvad_core
+    samvad_analysis
+    samvad_transcription
+    juce::juce_gui_basics
+    juce::juce_gui_extra
+)
+
+target_compile_definitions(samvad_ui PUBLIC
+    JUCE_STRICT_REFCOUNTEDPOINTER=1
+    JUCE_WEB_BROWSER=0
+    JUCE_USE_CURL=0
+    JUCE_DISPLAY_SPLASH_SCREEN=0
+    JUCE_USE_DARK_SPLASH_SCREEN=0
+    JUCE_APPLICATION_NAME_STRING="\"SAMVAD Jam Station\""
+    JUCE_APPLICATION_VERSION_STRING="\"0.1.0\""
+    JUCE_IGNORE_DEPRECATED_CODE=1
+)
+
+# Suppress MSVC C4996 deprecated-declaration warnings from JUCE 8 Font API
+if(MSVC)
+    target_compile_options(samvad_ui PRIVATE /wd4996)
+endif()
+
+# ============================================================================
+# Jam Station — samvad_jam (Phase 3.5 — GUI Application)
+# ============================================================================
+juce_add_gui_app(samvad_jam
+    PRODUCT_NAME     "SAMVAD Jam Station"
+    VERSION          "${PROJECT_VERSION}"
+    COMPANY_NAME     "SAMVAD"
+    BUNDLE_ID        "com.samvad.jamstation"
+)
+
+target_sources(samvad_jam PRIVATE
+    src/app/JamStationApp.cpp
+)
+
+target_link_libraries(samvad_jam PRIVATE
+    samvad_ui
+)
+
+target_compile_definitions(samvad_jam PRIVATE
+    JUCE_STRICT_REFCOUNTEDPOINTER=1
+    JUCE_WEB_BROWSER=0
+    JUCE_USE_CURL=0
+    JUCE_DISPLAY_SPLASH_SCREEN=0
+    JUCE_USE_DARK_SPLASH_SCREEN=0
+)
 # ============================================================================
 enable_testing()
 include(CTest)
@@ -196,10 +374,21 @@ add_executable(samvad_tests
     tests/western/test_root_detector.cpp
     tests/indian/test_swara_mapper.cpp
     tests/indian/test_ngram_analyzer.cpp
+    # Phase 2 tests
+    tests/indian/test_raga_database.cpp
+    tests/indian/test_gamaka_detector.cpp
+    tests/core/test_hand_separator.cpp
+    tests/western/test_key_detector.cpp
+    # Phase 3 tests
+    tests/analysis/test_midi_file_analyzer.cpp
+    tests/analysis/test_confidence_scorer.cpp
+    tests/analysis/test_tempo_analyzer.cpp
+    tests/analysis/test_structural_analyzer.cpp
 )
 
 target_link_libraries(samvad_tests PRIVATE
     samvad_core
+    samvad_analysis
     Catch2::Catch2WithMain
 )
 
@@ -209,6 +398,10 @@ catch_discover_tests(samvad_tests)
 # Install
 # ============================================================================
 install(TARGETS samvad_cli RUNTIME DESTINATION bin)
+install(TARGETS samvad_jam
+    RUNTIME DESTINATION bin
+    BUNDLE  DESTINATION .
+)
 
 # ============================================================================
 # Summary
@@ -221,5 +414,7 @@ message(STATUS "  Build type:    ${CMAKE_BUILD_TYPE}")
 message(STATUS "  C++ Standard:  ${CMAKE_CXX_STANDARD}")
 message(STATUS "  Python:        ${SAMVAD_ENABLE_PYTHON}")
 message(STATUS "  Compiler:      ${CMAKE_CXX_COMPILER_ID} ${CMAKE_CXX_COMPILER_VERSION}")
+message(STATUS "  Targets:       samvad_cli  samvad_jam  samvad_tests")
+message(STATUS "  ONNX Runtime:  ${SAMVAD_ENABLE_ONNX}")
 message(STATUS "====================================")
 message(STATUS "")

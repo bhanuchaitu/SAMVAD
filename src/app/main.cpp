@@ -152,16 +152,16 @@ void runRagaTest()
 
     auto result = detector.detect();
 
-    if (result.candidates.empty())
+    if (result.topCandidates.empty())
     {
         std::cout << "  No raga candidates detected.\n";
     }
     else
     {
         std::cout << "  Top candidates:\n";
-        for (size_t i = 0; i < result.candidates.size(); ++i)
+        for (size_t i = 0; i < result.topCandidates.size(); ++i)
         {
-            const auto &c = result.candidates[i];
+            const auto &c = result.topCandidates[i];
             char confStr[16];
             std::snprintf(confStr, sizeof(confStr), "%.1f%%", c.confidence * 100.0f);
             std::cout << "    " << (i + 1) << ". " << c.ragaId
@@ -191,8 +191,9 @@ int main(int /*argc*/, char * /*argv*/[])
     samvad::UIMessageQueue uiMessageQueue(4096);
     engine.setUIMessageQueue(&uiMessageQueue);
 
-    samvad::UIRenderer uiRenderer(&uiMessageQueue);
-    uiRenderer.setRenderCallback([](const samvad::UIDisplayState &state)
+    samvad::UIRenderer uiRenderer;
+    uiRenderer.initialize(&uiMessageQueue);
+    uiRenderer.setRenderCallback([](const samvad::UIDisplayState &state, double /*frameDeltaMs*/)
                                  {
         // In Phase 1 CLI mode, render is minimal — just log updates
         // Full GUI rendering will be in Phase 2

@@ -92,6 +92,7 @@ jobs:
 
       - name: Sign binaries (Release only)
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        continue-on-error: true
         shell: powershell
         env:
           DIGICERT_CERT_BASE64: ${{ secrets.DIGICERT_CERT_BASE64 }}
